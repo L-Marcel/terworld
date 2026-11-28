@@ -18,4 +18,17 @@ public class Keys {
     (int) 'k',
     (int) 'l'
   );
+
+  //@ public static_initializer
+  //@ ensures VALIDS.contains(3);
+  //@ ensures VALIDS.contains((int) 'w');
+  //@ ensures VALIDS.contains((int) 'a');
+  //@ ensures VALIDS.contains((int) 's');
+  //@ ensures VALIDS.contains((int) 'd');
+  //@ ensures VALIDS.contains((int) 'j');
+  //@ ensures VALIDS.contains((int) 'k');
+  //@ ensures VALIDS.contains((int) 'l');
+  static {
+    // Bloco de inicialização
+  }
 }
