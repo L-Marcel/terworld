@@ -106,7 +106,7 @@ public abstract class Fighter extends Body2D {
   }
 
   //@ public normal_behavior
-  //@ ensures \result == this.health.isDead();
+  //@ ensures \result == (this.health.hp == 0);
   //@ spec_pure
   public final boolean isDead() {
     return this.health.isDead();

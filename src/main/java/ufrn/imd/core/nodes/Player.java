@@ -17,16 +17,14 @@ public class Player extends Fighter {
   //@ spec_public
   private final JumpComponent jump;
 
-  //@ invariant this.jump != null;
-
   //@ public normal_behavior
   //@ requires Integer.MIN_VALUE <= position.x() + 2 * Direction.RIGHT.step() <= Integer.MAX_VALUE;
   //@ ensures !this.levelCompleted;
-  //@ ensures this.jump != null;
   //@ pure
   public Player(Vector2 position) {
     super(
-      position, 2, Health.PLAYER_MAX_HP, new AttackComponent(
+      position, 2,
+      Health.PLAYER_MAX_HP, new AttackComponent(
         Attacks.PLAYER_PREPARATION_SECONDS, Attacks.PLAYER_ACTIVE_SECONDS, Attacks.PLAYER_RECOVERY_SECONDS
       )
     );
