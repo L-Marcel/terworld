@@ -12,9 +12,17 @@ import ufrn.imd.core.physics.Physics;
 import ufrn.imd.core.physics.Vector2;
 
 public class Player extends Fighter {
+  //@ spec_public
   private boolean levelCompleted = false;
+  //@ spec_public
   private final JumpComponent jump;
 
+  //@ invariant this.jump != null;
+
+  //@ public normal_behavior
+  //@ requires position != null;
+  //@ ensures !this.levelCompleted;
+  //@ ensures this.jump != null;
   public Player(Vector2 position) {
     super(
       position, 2, Health.PLAYER_MAX_HP, new AttackComponent(
@@ -24,21 +32,44 @@ public class Player extends Fighter {
     this.jump = new JumpComponent();
   }
 
+  //@ public normal_behavior
+  //@ ensures \result == this.levelCompleted;
+  //@ pure
   public boolean hasCompletedLevel() {
     return this.levelCompleted;
   }
 
+  //@ public normal_behavior
+  //@ assignable this.levelCompleted;
+  //@ ensures !this.isDead() ==> this.levelCompleted == true;
+  //@ ensures this.isDead() ==> this.levelCompleted == \old(this.levelCompleted);
   public void completeLevel() {
     if (!this.isDead())
       this.levelCompleted = true;
   }
 
+  //@ also
+  //@   public normal_behavior
+  //@   requires this.hasCompletedLevel();
+  //@   assignable \nothing;
+  //@   ensures this.levelCompleted == \old(this.levelCompleted);
+  //@ also
+  //@   public normal_behavior
+  //@   requires !this.hasCompletedLevel();
+  //@   assignable \everything;
+  //@   ensures this.levelCompleted == \old(this.levelCompleted);
   @Override
   public void takeDamage() {
     if (!this.hasCompletedLevel())
       super.takeDamage();
   }
 
+  //@ also
+  //@ public normal_behavior
+  //@ requires controls != null;
+  //@ requires physics != null;
+  //@ assignable this.movement.horizontalSpeed, this.facing;
+  //@ ensures this.levelCompleted == \old(this.levelCompleted);
   @Override
   public void process(Controls controls, Physics physics) {
     this.setHorizontalSpeed(controls.horizontal() * Forces.PLAYER_SPEED);
@@ -56,6 +87,11 @@ public class Player extends Fighter {
     super.process(controls, physics);
   }
 
+  //@ also
+  //@ public normal_behavior
+  //@ ensures this.isProtected() ==> (\result == 'o');
+  //@ ensures !this.isProtected() ==> (\result == 'O');
+  //@ pure
   @Override
   public char getShape() {
     return this.isProtected() ? 'o' : 'O';

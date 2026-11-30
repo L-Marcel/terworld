@@ -16,8 +16,11 @@ public class Sword extends Node2D {
   private final Fighter owner;
   private final SwordTip tip;
   private final Set<Fighter> hitTargets;
+  //@ spec_public
   private List<Vector2> cells;
   private boolean wasAttacking;
+
+  //@ public invariant owner != null && \invariant_for(owner);
 
   //@ public normal_behavior
   //@ requires Integer.MIN_VALUE <= (
@@ -40,10 +43,16 @@ public class Sword extends Node2D {
     this.cells = List.of();
   }
 
+  //@ public normal_behavior
+  //@ ensures \result == this.owner;
+  //@ pure
   public Fighter getOwner() {
     return this.owner;
   }
 
+  //@ public normal_behavior
+  //@ ensures \result == this.cells;
+  //@ pure
   public List<Vector2> getCells() {
     return this.cells;
   }
@@ -89,6 +98,12 @@ public class Sword extends Node2D {
     return this.owner.getFacing();
   }
 
+  //@ also
+  //@ public normal_behavior
+  //@ ensures this.owner.isAttacking() ==> \result == '-';
+  //@ ensures !this.owner.isAttacking() && this.getFacing() == Direction.LEFT ==> \result == '\\';
+  //@ ensures !this.owner.isAttacking() && this.getFacing() == Direction.RIGHT ==> \result == '/';
+  //@ pure
   @Override
   public char getShape() {
     if (this.owner.isAttacking())

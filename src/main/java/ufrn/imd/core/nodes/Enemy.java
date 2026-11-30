@@ -73,6 +73,11 @@ public class Enemy extends Fighter {
     return false;
   }
 
+  //@ also
+  //@ public normal_behavior
+  //@ ensures this.isPreparing() ==> \result == 'e';
+  //@ ensures !this.isPreparing() ==> \result == 'E';
+  //@ pure
   @Override
   public char getShape() {
     return this.isPreparing() ? 'e' : 'E';
