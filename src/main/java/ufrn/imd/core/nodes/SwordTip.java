@@ -5,7 +5,10 @@ import ufrn.imd.core.enums.Direction;
 import ufrn.imd.core.physics.Vector2;
 
 public class SwordTip extends Node2D {
+  //@ spec_public
   private final Sword sword;
+
+  //@ public invariant sword != null && \invariant_for(sword);
 
   //@ public normal_behavior
   //@ requires \invariant_for(sword.owner);
@@ -23,10 +26,19 @@ public class SwordTip extends Node2D {
     this.sword = sword;
   }
 
+  //@ public normal_behavior
+  //@ requires position != null
+  // assignable this.position
   public void setPosition(Vector2 position) {
     this.position = position;
   }
 
+  //@ also
+  //@ public normal_behavior
+  //@ requires \invariant_for(sword.owner);
+  //@ ensures sword.owner.facing == Direction.LEFT ==> \result == '<';
+  //@ ensures sword.owner.facing == Direction.RIGHT ==> \result == '>';
+  //@ pure
   @Override
   public char getShape() {
     return this.sword.getFacing() == Direction.LEFT ? '<' : '>';

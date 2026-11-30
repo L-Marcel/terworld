@@ -16,6 +16,10 @@ public abstract class Fighter extends Body2D {
   //@ spec_public
   private final Sword sword;
 
+  //@ public invariant health != null && \invariant_for(health);
+  //@ public invariant attack != null && \invariant_for(attack);
+  //@ public invariant sword != null && \invariant_for(sword);
+
   //@ protected normal_behavior
   //@ requires Integer.MIN_VALUE <= position.x() + 2 * Direction.RIGHT.step() <= Integer.MAX_VALUE;
   //@ ensures this.position == position;
