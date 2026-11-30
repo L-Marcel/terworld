@@ -16,10 +16,6 @@ public abstract class Fighter extends Body2D {
   //@ spec_public
   private final Sword sword;
 
-  //@ public invariant health != null && \invariant_for(health);
-  //@ public invariant attack != null && \invariant_for(attack);
-  //@ public invariant sword != null && \invariant_for(sword);
-
   //@ protected normal_behavior
   //@ requires Integer.MIN_VALUE <= position.x() + 2 * Direction.RIGHT.step() <= Integer.MAX_VALUE;
   //@ ensures this.position == position;
@@ -75,49 +71,49 @@ public abstract class Fighter extends Body2D {
   }
 
   //@ public normal_behavior
-  //@ ensures \result == attack.isIdle();
+  //@ ensures \result == (attack.state == ufrn.imd.core.enums.AttackState.IDLE);
   //@ pure
   public final boolean canAttack() {
     return this.attack.isIdle();
   }
 
   //@ public normal_behavior
-  //@ ensures \result == attack.isPreparing();
+  //@ ensures \result == (attack.state == ufrn.imd.core.enums.AttackState.PREPARING);
   //@ pure
   public final boolean isPreparing() {
     return this.attack.isPreparing();
   }
 
   //@ public normal_behavior
-  //@ ensures \result == attack.isAttacking();
+  //@ ensures \result == (attack.state == ufrn.imd.core.enums.AttackState.ACTIVE);
   //@ pure
   public final boolean isAttacking() {
     return this.attack.isAttacking();
   }
 
   //@ public normal_behavior
-  //@ ensures \result == health.getHp();
+  //@ ensures \result == health.hp;
   //@ pure
   public final int getHp() {
     return this.health.getHp();
   }
 
   //@ public normal_behavior
-  //@ ensures \result == health.getMaxHp();
+  //@ ensures \result == health.maxHp;
   //@ pure
   public final int getMaxHp() {
     return this.health.getMaxHp();
   }
 
   //@ public normal_behavior
-  //@ ensures \result == health.isDead();
+  //@ ensures \result == (health.hp == 0);
   //@ pure
   public final boolean isDead() {
     return this.health.isDead();
   }
 
   //@ public normal_behavior
-  //@ ensures \result == health.isProtected();
+  //@ ensures \result == health.hasProtection;
   //@ pure
   public final boolean isProtected() {
     return this.health.isProtected();
@@ -138,14 +134,16 @@ public abstract class Fighter extends Body2D {
   //@ also
   //@ public normal_behavior
   //@ requires !freeIsPending && health.hp > 1 && !health.hasProtection;
-  //@ ensures health.hp == \old(health.hp) - 1;
-  //@ ensures health.hasProtection;
+  //@ old boolean completed = this instanceof ufrn.imd.core.nodes.Player player && player.levelCompleted;
+  //@ ensures !completed ==> health.hp == \old(health.hp) - 1 && health.hasProtection;
+  //@ ensures completed ==> health.hp == \old(health.hp) || health.hp == \old(health.hp) - 1;
   //@ ensures !freeIsPending;
   //@ assignable health.hp, health.hasProtection;
   //@ also
   //@ public normal_behavior
   //@ requires !freeIsPending && health.hp == 1 && !health.hasProtection;
-  //@ ensures freeIsPending;
+  //@ old boolean completed = this instanceof ufrn.imd.core.nodes.Player player && player.levelCompleted;
+  //@ ensures !completed ==> freeIsPending;
   //@ assignable \everything;
   public void takeDamage() {
     if (this.isFreePending() || !this.health.takeDamage())

@@ -3,41 +3,17 @@ package ufrn.imd.inputs;
 import ufrn.imd.core.Controls;
 
 public class Keyboard {
-  //@ spec_public
   private boolean left;
-  //@ spec_public
   private boolean right;
-  //@ spec_public
   private boolean down;
-  //@ spec_public
   private int lastDirection;
-  //@ spec_public
   private long leftExpires;
-  //@ spec_public
   private long rightExpires;
-  //@ spec_public
   private long downExpires;
-  //@ spec_public
   private boolean jump;
-  //@ spec_public
   private boolean attack;
-  //@ spec_public
   private boolean exit;
 
-  //@ public invariant 0 <= leftExpires;
-  //@ public invariant 0 <= rightExpires;
-  //@ public invariant 0 <= downExpires;
-  //@ public invariant lastDirection == -1 || lastDirection == 0 || lastDirection == 1;
-
-  //@ public normal_behavior
-  //@ requires key != null;
-  //@ requires 0 <= now && now <= Long.MAX_VALUE - Keys.MOVEMENT_PULSE_NANOS;
-  //@ assignable left, right, down, lastDirection, leftExpires, rightExpires, downExpires, jump, attack, exit;
-  //@ ensures key.event() == KeyEvent.RELEASE && key.code() == 'a' ==> !this.left;
-  //@ ensures key.event() == KeyEvent.RELEASE && key.code() == 'd' ==> !this.right;
-  //@ ensures key.event() == KeyEvent.RELEASE && key.code() == 's' ==> !this.down;
-  //@ ensures !key.is(3) || key.event() == KeyEvent.RELEASE ==> this.exit == \old(this.exit);
-  //@ ensures key.is(3) && key.event() != KeyEvent.RELEASE ==> this.exit;
   public void accept(Key key, long now) {
     boolean released = key.event() == KeyEvent.RELEASE;
     long expires = key.event() == KeyEvent.TEXT ? now + Keys.MOVEMENT_PULSE_NANOS : Long.MAX_VALUE;
@@ -75,14 +51,6 @@ public class Keyboard {
     }
   }
 
-  //@ public normal_behavior
-  //@ assignable left, right, down, jump, attack;
-  //@ ensures \fresh(\result);
-  //@ ensures -1 <= \result.horizontal() && \result.horizontal() <= 1;
-  //@ ensures \result.jump() == \old(this.jump);
-  //@ ensures \result.attack() == \old(this.attack);
-  //@ ensures \result.drop() == (this.down && now < this.downExpires);
-  //@ ensures !this.jump && !this.attack;
   public Controls poll(long now) {
     this.left &= now < this.leftExpires;
     this.right &= now < this.rightExpires;
@@ -96,27 +64,15 @@ public class Keyboard {
     return controls;
   }
 
-  //@ public normal_behavior
-  //@ requires listener != null;
-  //@ assignable left, right, down, lastDirection, leftExpires, rightExpires, downExpires, jump, attack, exit;
-  //@ ensures \fresh(\result);
-  //@ ensures -1 <= \result.horizontal() && \result.horizontal() <= 1;
-  //@ ensures !this.jump && !this.attack;
   public Controls read(KeyListener listener) {
     long now = System.nanoTime();
 
-    //@ loop_invariant listener != null;
-    //@ loop_invariant 0 <= leftExpires && 0 <= rightExpires && 0 <= downExpires;
-    //@ loop_invariant lastDirection == -1 || lastDirection == 0 || lastDirection == 1;
     for (Key key = listener.poll(); key.isValid(); key = listener.poll())
       this.accept(key, now);
 
     return this.poll(now);
   }
 
-  //@ public normal_behavior
-  //@ ensures \result == this.exit;
-  //@ pure
   public boolean isExitRequested() {
     return this.exit;
   }

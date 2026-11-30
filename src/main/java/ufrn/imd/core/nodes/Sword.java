@@ -93,7 +93,7 @@ public class Sword extends Node2D {
   //@ public normal_behavior
   //@ requires \invariant_for(owner);
   //@ ensures \result == owner.facing;
-  //@ pure
+  //@ spec_pure
   public Direction getFacing() {
     return this.owner.getFacing();
   }

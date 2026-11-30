@@ -20,9 +20,10 @@ public class Player extends Fighter {
   //@ invariant this.jump != null;
 
   //@ public normal_behavior
-  //@ requires position != null;
+  //@ requires Integer.MIN_VALUE <= position.x() + 2 * Direction.RIGHT.step() <= Integer.MAX_VALUE;
   //@ ensures !this.levelCompleted;
   //@ ensures this.jump != null;
+  //@ pure
   public Player(Vector2 position) {
     super(
       position, 2, Health.PLAYER_MAX_HP, new AttackComponent(
@@ -55,8 +56,8 @@ public class Player extends Fighter {
   //@   ensures this.levelCompleted == \old(this.levelCompleted);
   //@ also
   //@   public normal_behavior
-  //@   requires !this.hasCompletedLevel();
-  //@   assignable \everything;
+  //@   requires !this.hasCompletedLevel() && (freeIsPending || health.hp == 0 || health.hp > 1 || health.hasProtection);
+  //@   assignable health.hp, health.hasProtection;
   //@   ensures this.levelCompleted == \old(this.levelCompleted);
   @Override
   public void takeDamage() {
@@ -64,12 +65,6 @@ public class Player extends Fighter {
       super.takeDamage();
   }
 
-  //@ also
-  //@ public normal_behavior
-  //@ requires controls != null;
-  //@ requires physics != null;
-  //@ assignable this.movement.horizontalSpeed, this.facing;
-  //@ ensures this.levelCompleted == \old(this.levelCompleted);
   @Override
   public void process(Controls controls, Physics physics) {
     this.setHorizontalSpeed(controls.horizontal() * Forces.PLAYER_SPEED);

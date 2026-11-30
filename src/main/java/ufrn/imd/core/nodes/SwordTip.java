@@ -27,17 +27,15 @@ public class SwordTip extends Node2D {
   }
 
   //@ public normal_behavior
-  //@ requires position != null
-  // assignable this.position
+  //@ assignable this.position;
+  //@ ensures this.position == position;
   public void setPosition(Vector2 position) {
     this.position = position;
   }
 
   //@ also
   //@ public normal_behavior
-  //@ requires \invariant_for(sword.owner);
-  //@ ensures sword.owner.facing == Direction.LEFT ==> \result == '<';
-  //@ ensures sword.owner.facing == Direction.RIGHT ==> \result == '>';
+  //@ ensures \result == (sword.owner.facing == Direction.LEFT ? '<' : '>');
   //@ pure
   @Override
   public char getShape() {
