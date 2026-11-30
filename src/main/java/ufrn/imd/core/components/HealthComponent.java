@@ -63,28 +63,28 @@ public class HealthComponent {
 
   //@ public normal_behavior
   //@ ensures \result == this.hp;
-  //@ pure
+  //@ spec_pure
   public int getHp() {
     return this.hp;
   }
 
   //@ public normal_behavior
   //@ ensures \result == this.maxHp;
-  //@ pure
+  //@ spec_pure
   public int getMaxHp() {
     return this.maxHp;
   }
 
   //@ public normal_behavior
   //@ ensures \result == (this.hp == 0);
-  //@ pure
+  //@ spec_pure
   public boolean isDead() {
     return this.hp == 0;
   }
 
   //@ public normal_behavior
   //@ ensures \result == hasProtection;
-  //@ pure
+  //@ spec_pure
   public boolean isProtected() {
     return this.protectionSeconds > Ticks.TIME_EPSILON;
   }

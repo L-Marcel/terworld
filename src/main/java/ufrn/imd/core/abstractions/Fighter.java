@@ -71,50 +71,50 @@ public abstract class Fighter extends Body2D {
   }
 
   //@ public normal_behavior
-  //@ ensures \result == (attack.state == ufrn.imd.core.enums.AttackState.IDLE);
-  //@ pure
+  //@ ensures \result == this.attack.isIdle();
+  //@ spec_pure
   public final boolean canAttack() {
     return this.attack.isIdle();
   }
 
   //@ public normal_behavior
-  //@ ensures \result == (attack.state == ufrn.imd.core.enums.AttackState.PREPARING);
-  //@ pure
+  //@ ensures \result == this.attack.isPreparing();
+  //@ spec_pure
   public final boolean isPreparing() {
     return this.attack.isPreparing();
   }
 
   //@ public normal_behavior
-  //@ ensures \result == (attack.state == ufrn.imd.core.enums.AttackState.ACTIVE);
-  //@ pure
+  //@ ensures \result == this.attack.isAttacking();
+  //@ spec_pure
   public final boolean isAttacking() {
     return this.attack.isAttacking();
   }
 
   //@ public normal_behavior
-  //@ ensures \result == health.hp;
-  //@ pure
+  //@ ensures \result == this.health.getHp();
+  //@ spec_pure
   public final int getHp() {
     return this.health.getHp();
   }
 
   //@ public normal_behavior
-  //@ ensures \result == health.maxHp;
+  //@ ensures \result == this.health.getMaxHp();
   //@ pure
   public final int getMaxHp() {
     return this.health.getMaxHp();
   }
 
   //@ public normal_behavior
-  //@ ensures \result == (health.hp == 0);
-  //@ pure
+  //@ ensures \result == this.health.isDead();
+  //@ spec_pure
   public final boolean isDead() {
     return this.health.isDead();
   }
 
   //@ public normal_behavior
-  //@ ensures \result == health.hasProtection;
-  //@ pure
+  //@ ensures \result == this.health.isProtected();
+  //@ spec_pure
   public final boolean isProtected() {
     return this.health.isProtected();
   }
