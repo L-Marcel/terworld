@@ -53,6 +53,15 @@ public record Level(
     );
   }
 
+  //@ public normal_behavior
+  //@ ensures \result.width() == 0;
+  //@ ensures \result.height() == 0;
+  //@ ensures \fresh(\result.player);
+  //@ ensures \fresh(\result.nodes);
+  //@ ensures \result.nodes.isEmpty();
+  //@ ensures \fresh(\result.content);
+  //@ ensures \fresh(\result);
+  //@ pure
   public static Level empty() {
     return new Level(
       new Grid(0, 0),

@@ -6,6 +6,9 @@ public enum Direction {
   //@ spec_public
   private final int step;
 
+  //@ public static invariant LEFT.step == -1;
+  //@ public static invariant RIGHT.step == 1;
+
   //@ normal_behavior
   //@ requires step == -1 || step == 1;
   //@ ensures this.step == step;
@@ -16,7 +19,7 @@ public enum Direction {
 
   //@ public normal_behavior
   //@ ensures \result == this.step;
-  //@ spec_pure
+  //@ spec_pure helper
   public int step() {
     return this.step;
   }

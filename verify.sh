@@ -43,6 +43,9 @@ methods=(
   'ufrn.imd.core.nodes.Player.hasCompletedLevel'
   'ufrn.imd.core.nodes.Player.completeLevel'
   'ufrn.imd.core.nodes.Enemy.Enemy'
+  'ufrn.imd.core.Level.width'
+  'ufrn.imd.core.Level.height'
+  'ufrn.imd.core.Level.empty'
 )
 
 openjml --esc --timeout=60 \
@@ -61,4 +64,5 @@ openjml --esc --timeout=60 \
   src/main/java/ufrn/imd/core/abstractions/Body2D.java \
   src/main/java/ufrn/imd/core/physics/Physics.java \
   src/main/java/ufrn/imd/core/nodes/Player.java \
-  src/main/java/ufrn/imd/core/nodes/Enemy.java
+  src/main/java/ufrn/imd/core/nodes/Enemy.java \
+  src/main/java/ufrn/imd/core/Level.java

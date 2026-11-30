@@ -22,6 +22,7 @@ public class Grid {
   //@ ensures \fresh(this.cells);
   //@ ensures \forall int i; 0 <= i < this.cells.length;
   //@   \fresh(this.cells[i]);
+  //@ pure
   public Grid(int width, int height) {
     this.width = Math.max(0, width);
     this.cells = new char[Math.max(0, height)][this.width];
