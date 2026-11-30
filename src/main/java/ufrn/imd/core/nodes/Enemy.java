@@ -12,10 +12,17 @@ import ufrn.imd.core.physics.Physics;
 import ufrn.imd.core.physics.Vector2;
 
 public class Enemy extends Fighter {
+  //@ public normal_behavior
+  //@ requires Integer.MIN_VALUE <= position.x() + 2 * Direction.RIGHT.step() <= Integer.MAX_VALUE;
+  //@ pure
   public Enemy(Vector2 position) {
     super(
-      position, 1, Health.ENEMY_MAX_HP, new AttackComponent(
-        Attacks.ENEMY_PREPARATION_SECONDS, Attacks.ENEMY_ACTIVE_SECONDS, Attacks.ENEMY_RECOVERY_SECONDS
+      position, 1,
+      Health.ENEMY_MAX_HP,
+      new AttackComponent(
+        Attacks.ENEMY_PREPARATION_SECONDS,
+        Attacks.ENEMY_ACTIVE_SECONDS,
+        Attacks.ENEMY_RECOVERY_SECONDS
       )
     );
   }
