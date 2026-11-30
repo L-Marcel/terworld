@@ -40,6 +40,8 @@ methods=(
   'ufrn.imd.core.abstractions.Body2D.getVerticalSpeed'
   'ufrn.imd.core.physics.Physics.getCollisionMap'
   'ufrn.imd.core.nodes.Player.Player'
+  'ufrn.imd.core.nodes.Player.hasCompletedLevel'
+  'ufrn.imd.core.nodes.Player.completeLevel'
   'ufrn.imd.core.nodes.Enemy.Enemy'
 )
 
