@@ -4,12 +4,6 @@ public record Vector2(
   int x,
   int y
 ) {
-  //@ public normal_behavior
-  //@ ensures this.x == x;
-  //@ ensures this.y == y;
-  //@ pure
-  public Vector2 {};
-
   //@ public invariant Integer.MIN_VALUE <= x <= Integer.MAX_VALUE;
   //@ public invariant Integer.MIN_VALUE <= y <= Integer.MAX_VALUE;
 
