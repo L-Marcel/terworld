@@ -9,10 +9,15 @@ import ufrn.imd.core.physics.Vector2;
 public abstract class Fighter extends Body2D {
   //@ spec_public
   private Direction facing;
+
   //@ spec_public
   private final HealthComponent health;
+
+  //@ maps health.hp \into state;
+  //@ maps health.hasProtection \into state;
   //@ spec_public
   private final AttackComponent attack;
+
   //@ spec_public
   private final Sword sword;
 
@@ -138,13 +143,13 @@ public abstract class Fighter extends Body2D {
   //@ ensures !completed ==> health.hp == \old(health.hp) - 1 && health.hasProtection;
   //@ ensures completed ==> health.hp == \old(health.hp) || health.hp == \old(health.hp) - 1;
   //@ ensures !freeIsPending;
-  //@ assignable health.hp, health.hasProtection;
+  //@ assignable this.state;
   //@ also
   //@ public normal_behavior
   //@ requires !freeIsPending && health.hp == 1 && !health.hasProtection;
   //@ old boolean completed = this instanceof ufrn.imd.core.nodes.Player player && player.levelCompleted;
   //@ ensures !completed ==> freeIsPending;
-  //@ assignable \everything;
+  //@ assignable this.state;
   public void takeDamage() {
     if (this.isFreePending() || !this.health.takeDamage())
       return;

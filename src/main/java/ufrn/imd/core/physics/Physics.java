@@ -41,7 +41,7 @@ public class Physics {
   //@   assignable \nothing;
   //@   also
   //@   requires this.contacts.canContinue(body);
-  //@   assignable \everything;
+  //@   assignable body.state;
   //@ |}
   public Vector2 move(Body2D body, Vector2 velocity) {
     Vector2 position = body.getPosition();
@@ -66,41 +66,31 @@ public class Physics {
   //@ ensures !horizontal ==> \result.x() == position.x();
   //@ ensures !horizontal && distance >= 0 ==> position.y() <= \result.y() <= position.y() + distance;
   //@ ensures !horizontal && distance <= 0 ==> position.y() + distance <= \result.y() <= position.y();
-  //@ {|
-  //@   requires distance == 0;
-  //@   assignable \nothing;
-  //@   also
-  //@   requires distance != 0;
-  //@   assignable \everything;
-  //@ |}
+  //@ assignable body.state;
   private Vector2 resolveAxis(Body2D body, Vector2 position, int distance, boolean horizontal) {
-    if (distance == 0)
-      return position;
-
     int step = Integer.signum(distance);
 
-    //@ loop_invariant distance > 0 ==> 0 <= remaining <= distance;
-    //@ loop_invariant distance < 0 ==> distance <= remaining <= 0;
-    //@ loop_invariant this.collisions == \old(this.collisions);
-    //@ loop_invariant this.contacts == \old(this.contacts);
-    //@ loop_invariant this.contacts.collisions == this.collisions;
-    //@ loop_invariant \invariant_for(this.collisions);
-    //@ loop_invariant \invariant_for(this.contacts);
-    //@ loop_invariant Vector2.ZERO != null && Vector2.ZERO.x() == 0 && Vector2.ZERO.y() == 0;
-    //@ loop_assignable \everything;
+    //@ loop_invariant distance >= 0 ==> 0 <= remaining <= distance;
+    //@ loop_invariant distance <= 0 ==> distance <= remaining <= 0;
+    //@ loop_invariant remaining == distance ==> position == \old(position);
+    //@ loop_invariant horizontal ==> position.y() == \old(position.y());
+    //@ loop_invariant horizontal ==> position.x() + remaining == \old(position.x()) + distance;
+    //@ loop_invariant !horizontal ==> position.x() == \old(position.x());
+    //@ loop_invariant !horizontal ==> position.y() + remaining == \old(position.y()) + distance;
+    //@ loop_assignable remaining, position, body.state;
     //@ decreases remaining >= 0 ? (\bigint) remaining : -(\bigint) remaining;
     for (int remaining = distance; remaining != 0; remaining -= step) {
-      int offset = distance - remaining;
-      Vector2 next = position.sum(horizontal ? offset + step : 0, horizontal ? 0 : offset + step);
+      Vector2 next = position.sum(horizontal ? step : 0, horizontal ? 0 : step);
 
       if (this.collisions.isBlocked(next, body))
-        return offset == 0 ? position : position.sum(horizontal ? offset : 0, horizontal ? 0 : offset);
+        break;
 
-      if (!this.contacts.resolveAt(body, next))
-        return next;
+      position = next;
+      if (!this.contacts.resolveAt(body, position))
+        break;
     }
 
-    return position.sum(horizontal ? distance : 0, horizontal ? 0 : distance);
+    return position;
   }
 
   //@ public normal_behavior

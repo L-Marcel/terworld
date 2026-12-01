@@ -13,7 +13,8 @@ import ufrn.imd.core.physics.Vector2;
 
 public class Player extends Fighter {
   //@ spec_public
-  private boolean levelCompleted = false;
+  private boolean levelCompleted = false; //@ in state;
+
   //@ spec_public
   private final JumpComponent jump;
 
@@ -56,7 +57,7 @@ public class Player extends Fighter {
   //@ also
   //@   public normal_behavior
   //@   requires !this.hasCompletedLevel() && (freeIsPending || health.hp <= 0 || health.hp > 1 || health.hasProtection);
-  //@   assignable health.hp, health.hasProtection;
+  //@   assignable this.state;
   //@   ensures this.levelCompleted == \old(this.levelCompleted);
   @Override
   public void takeDamage() {

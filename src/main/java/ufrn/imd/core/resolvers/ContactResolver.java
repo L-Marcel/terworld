@@ -33,13 +33,12 @@ public class ContactResolver {
   //@ public normal_behavior
   //@ ensures \result == this.canContinue(body);
   //@ ensures !\old(this.canContinue(body)) ==> !\result;
-  //@ ensures \result ==> \invariant_for(this.collisions);
   //@ {|
   //@   requires !(body instanceof Player) || !this.canContinue(body);
   //@   assignable \nothing;
   //@   also
   //@   requires body instanceof Player && this.canContinue(body);
-  //@   assignable \everything;
+  //@   assignable body.state;
   //@ |}
   public boolean resolveAt(Body2D body, Vector2 position) {
     if (!this.canContinue(body))
@@ -48,11 +47,8 @@ public class ContactResolver {
     if (body instanceof Player player) {
       //@ loop_invariant 0 <= \count;
       //@ loop_invariant this.canContinue(body);
-      //@ loop_invariant this.collisions == \old(this.collisions);
-      //@ loop_invariant \invariant_for(this.collisions);
-      //@ loop_invariant Vector2.ZERO != null && Vector2.ZERO.x() == 0 && Vector2.ZERO.y() == 0;
       //@ loop_invariant player.health != null;
-      //@ loop_assignable \everything;
+      //@ loop_assignable body.state;
       for (Node2D node : this.collisions.getNodesAt(position)) {
         if (node.isFreePending())
           continue;

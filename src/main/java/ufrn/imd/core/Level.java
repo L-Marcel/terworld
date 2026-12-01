@@ -63,15 +63,23 @@ public record Level(
     //@ loop_assignable nodes.values;
     //@ decreases this.nodes.size() - \count;
     for (Node node : this.nodes) {
+      // Eu quero deixar claro e anotado que esse código só está 
+      // com muitos ifs porque o OpenJML não entende bem switch 
+      // com pattern matching. Downgrade.
+
       //@ assert node == this.nodes.get(\count);
-      nodes.add(switch (node) {
-        case Player _ -> player;
-        case Enemy enemy -> new Enemy(enemy.getPosition());
-        case Spike spike -> new Spike(spike.getPosition());
-        case EndOfLevel end -> new EndOfLevel(end.getPosition());
-        case Block block -> new Block(block.getPosition());
-        default -> node;
-      });
+      if (node instanceof Player)
+        nodes.add(player);
+      else if (node instanceof Enemy enemy)
+        nodes.add(new Enemy(enemy.getPosition()));
+      else if (node instanceof Spike spike)
+        nodes.add(new Spike(spike.getPosition()));
+      else if (node instanceof EndOfLevel end)
+        nodes.add(new EndOfLevel(end.getPosition()));
+      else if (node instanceof Block block)
+        nodes.add(new Block(block.getPosition()));
+      else
+        nodes.add(node);
     }
 
     return new Level(

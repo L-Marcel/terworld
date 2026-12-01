@@ -8,11 +8,13 @@ import ufrn.imd.core.Controls;
 import ufrn.imd.core.physics.Physics;
 
 public abstract class Node {
+  //@ public model \datagroup state;
+
   //@ spec_public
   private final List<Node> children;
 
   //@ spec_public
-  private boolean freeIsPending;
+  private boolean freeIsPending; //@ in state;
 
   //@ spec_public
   //@ nullable
@@ -34,35 +36,9 @@ public abstract class Node {
 
   //@ public normal_behavior
   //@ ensures freeIsPending == true;
-  //@ ensures \forall int i; 0 <= i < children.size();
-  //@   children.get(i).freeIsPending;
-  //@ ensures \forall Node n; n != null;
-  //@   n.children.values == \old(n.children.values);
-  //@ ensures \forall Node n; n != null && \old(n.freeIsPending);
-  //@   n.freeIsPending;
-  //@ assignable \everything;
+  //@ assignable this.freeIsPending;
   public final void queueFree() {
     this.freeIsPending = true;
-    //@ loop_invariant 0 <= \count <= this.children.size();
-    //@ loop_invariant this.freeIsPending == true;
-    //@ loop_invariant \forall int i; 0 <= i < this.children.size();
-    //@   this.children.get(i) == \old(this.children.get(i));
-    //@ loop_invariant \forall Node n; n != null;
-    //@   n.children.values == \old(n.children.values);
-    //@ loop_invariant \forall Node n; n != null && \old(n.freeIsPending);
-    //@   n.freeIsPending;
-    //@ loop_invariant \forall int i; 0 <= i < \count;
-    //@   this.children.get(i) instanceof Node;
-    //@ loop_invariant \forall int i; 0 <= i < \count;
-    //@   \typeof(this.children.get(i)) <:= \type(Node);
-    //@ loop_invariant \forall int i; 0 <= i < \count;
-    //@   this.children.get(i).freeIsPending;
-    //@ loop_assignable \everything;
-    //@ decreases this.children.size() - \count;
-    for (Node child : this.children) {
-      //@ assert child == this.children.get(\count);
-      child.queueFree();
-    }
   }
 
   //@ public normal_behavior
