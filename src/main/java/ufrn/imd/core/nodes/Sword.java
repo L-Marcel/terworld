@@ -14,6 +14,7 @@ import ufrn.imd.core.physics.Vector2;
 public class Sword extends Node2D {
   //@ spec_public
   private final Fighter owner;
+
   private final SwordTip tip;
 
   //@ spec_public
@@ -21,6 +22,7 @@ public class Sword extends Node2D {
 
   //@ spec_public
   private List<Vector2> cells;
+
   private boolean wasAttacking;
 
   //@ public invariant owner != null && \invariant_for(owner);

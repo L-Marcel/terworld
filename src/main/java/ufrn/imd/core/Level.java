@@ -16,7 +16,6 @@ public record Level(
   Player player,
   List<Node> nodes
 ) {
-
   //@ public normal_behavior
   //@ ensures \result == this.content.width;
   //@ pure
