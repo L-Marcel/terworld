@@ -15,7 +15,10 @@ public class Sword extends Node2D {
   //@ spec_public
   private final Fighter owner;
   private final SwordTip tip;
+
+  //@ spec_public
   private final Set<Fighter> hitTargets;
+
   //@ spec_public
   private List<Vector2> cells;
   private boolean wasAttacking;
@@ -57,6 +60,12 @@ public class Sword extends Node2D {
     return this.cells;
   }
 
+  //@ public normal_behavior
+  //@ ensures \result == !\old(this.hitTargets.contains(target));
+  //@ ensures this.hitTargets.contains(target);
+  //@ ensures !\result ==> this.hitTargets.values == \old(this.hitTargets.values);
+  //@ ensures \result ==> this.hitTargets.values.length == \old(this.hitTargets.values.length) + 1;
+  //@ assignable this.hitTargets.values;
   public boolean markHit(Fighter target) {
     return this.hitTargets.add(target);
   }

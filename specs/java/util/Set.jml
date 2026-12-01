@@ -53,7 +53,22 @@ public interface Set<E> extends Collection<E> {
 //    // specification inherited  // FIXME 
 //    <T> T /*@ non_null*/[] toArray(T /*@ non_null*/ [] a) throws NullPointerException;
 
-    // specification inherited
+    /*-RAC@ also
+       @ public normal_behavior
+       @   requires containsNull || o != null;
+       @   requires !contains(o);
+       @   assignable values;
+       @   ensures \result;
+       @   ensures contains(o);
+       @   ensures values.length == \old(values.length) + 1;
+       @ also
+       @ public normal_behavior
+       @   requires containsNull || o != null;
+       @   requires contains(o);
+       @   assignable \nothing;
+       @   ensures !\result;
+       @   ensures contains(o);
+       @*/
     boolean add(/*@ nullable*/ E o);
 
     /*-RAC@ also
