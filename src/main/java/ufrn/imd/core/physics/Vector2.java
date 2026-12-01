@@ -4,6 +4,12 @@ public record Vector2(
   int x,
   int y
 ) {
+  /*@ public normal_behavior
+    @ ensures \result == x;
+    @ ensures \result == x();
+    @ public model pure int xValue() { return x; }
+    @*/
+
   //@ public invariant Integer.MIN_VALUE <= x <= Integer.MAX_VALUE;
   //@ public invariant Integer.MIN_VALUE <= y <= Integer.MAX_VALUE;
 

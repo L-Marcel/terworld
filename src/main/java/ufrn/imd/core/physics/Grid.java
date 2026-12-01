@@ -177,11 +177,14 @@ public class Grid {
 
   //@ public normal_behavior
   //@ ensures \result.width == this.width;
+  //@ ensures \result.cells.length == \old(this.cells.length);
+  //@ ensures \fresh(\result);
   //@ ensures \forall int i; 0 <= i < \result.cells.length;
   //@     \result.cells[i].length == this.cells[i].length;
   //@ ensures \forall int i; 0 <= i < \result.cells.length;
   //@   \forall int j; 0 <= j < \result.cells[i].length;
   //@     \result.cells[i][j] == this.cells[i][j];
+  //@ pure
   public Grid copy() {
     return new Grid(this.width, this.cells);
   }

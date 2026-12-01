@@ -44,7 +44,7 @@ public abstract class Node2D extends Node {
 
   //@ public normal_behavior
   //@ ensures \result == this.position;
-  //@ pure
+  //@ pure helper
   public Vector2 getPosition() {
     return this.position;
   }

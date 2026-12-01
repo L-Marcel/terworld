@@ -46,6 +46,7 @@ methods=(
   'ufrn.imd.core.Level.width'
   'ufrn.imd.core.Level.height'
   'ufrn.imd.core.Level.empty'
+  'ufrn.imd.core.Level.copy'
 )
 
 openjml --esc --timeout=60 \

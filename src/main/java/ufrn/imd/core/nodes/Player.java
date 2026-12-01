@@ -19,6 +19,7 @@ public class Player extends Fighter {
 
   //@ public normal_behavior
   //@ requires Integer.MIN_VALUE <= position.x() + 2 * Direction.RIGHT.step() <= Integer.MAX_VALUE;
+  //@ ensures this.position == position;
   //@ ensures !this.levelCompleted;
   //@ pure
   public Player(Vector2 position) {
