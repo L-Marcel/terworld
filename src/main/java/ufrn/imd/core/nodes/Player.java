@@ -15,8 +15,12 @@ public class Player extends Fighter {
   //@ spec_public
   private boolean levelCompleted = false; //@ in state;
 
+  //@ public model \datagroup jumpState; //@ in processState;
+
   //@ spec_public
   private final JumpComponent jump;
+  //@ maps jump.bufferedSeconds \into jumpState;
+  //@ maps jump.coyoteSeconds \into jumpState;
 
   //@ public normal_behavior
   //@ requires Integer.MIN_VALUE <= position.x() + 2 * Direction.RIGHT.step() <= Integer.MAX_VALUE;
@@ -65,6 +69,21 @@ public class Player extends Fighter {
       super.takeDamage();
   }
 
+  //@ private normal_behavior
+  //@ ensures (requested && grounded) ==> \result;
+  //@ assignable this.jumpState;
+  private boolean canJump(boolean requested, boolean grounded) {
+    return this.jump.canJump(requested, grounded);
+  }
+
+  //@ also
+  //@ public normal_behavior
+  //@ requires canProcess;
+  //@ ensures \old(this.position.x()) - 1 <= this.position.x() <= \old(this.position.x()) + 1;
+  //@ ensures \old(this.position.y()) - 1 <= this.position.y() <= \old(this.position.y()) + 1;
+  //@ ensures (!this.freeIsPending && this.position.y() == \old(this.position.y())) ==>
+  //@   this.movement.verticalSpeed == 0.0;
+  //@ assignable this.processState;
   @Override
   public void process(Controls controls, Physics physics) {
     this.setHorizontalSpeed(controls.horizontal() * Forces.PLAYER_SPEED);
@@ -72,7 +91,7 @@ public class Player extends Fighter {
       this.face(controls.horizontal() < 0 ? Direction.LEFT : Direction.RIGHT);
 
     boolean grounded = physics.isGrounded(this) && this.getVerticalSpeed() >= 0;
-    if (this.jump.canJump(controls.jump(), grounded))
+    if (this.canJump(controls.jump(), grounded))
       this.jump();
     if (controls.drop())
       this.drop();

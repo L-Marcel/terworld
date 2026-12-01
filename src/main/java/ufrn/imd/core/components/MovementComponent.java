@@ -67,6 +67,8 @@ public class MovementComponent {
   }
 
   //@ public normal_behavior
+  //@ ensures -1 <= \result.x() <= 1;
+  //@ ensures -1 <= \result.y() <= 1;
   //@ ensures (this.horizontalSpeed == 0.0) ==> (\result.x() == 0);
   //@ ensures (this.horizontalSpeed > 0.0) ==> (\result.x() >= 0);
   //@ ensures (this.horizontalSpeed < 0.0) ==> (\result.x() <= 0);
@@ -81,6 +83,7 @@ public class MovementComponent {
   }
 
   //@ private normal_behavior
+  //@ ensures -1 <= \result <= 1;
   //@ ensures (this.horizontalSpeed == 0.0) ==> (\result == 0);
   //@ ensures (this.horizontalSpeed > 0.0) ==> (\result >= 0);
   //@ ensures (this.horizontalSpeed < 0.0) ==> (\result <= 0);

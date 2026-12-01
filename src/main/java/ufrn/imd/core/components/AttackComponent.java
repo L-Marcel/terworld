@@ -119,21 +119,21 @@ public class AttackComponent {
 
   //@ public normal_behavior
   //@ ensures \result == (this.state == AttackState.IDLE);
-  //@ spec_pure
+  //@ spec_pure helper
   public boolean isIdle() {
     return this.state == AttackState.IDLE;
   }
 
   //@ public normal_behavior
   //@ ensures \result == (this.state == AttackState.PREPARING);
-  //@ spec_pure
+  //@ spec_pure helper
   public boolean isPreparing() {
     return this.state == AttackState.PREPARING;
   }
 
   //@ public normal_behavior
   //@ ensures \result == (this.state == AttackState.ACTIVE);
-  //@ spec_pure
+  //@ spec_pure helper
   public boolean isAttacking() {
     return this.state == AttackState.ACTIVE;
   }

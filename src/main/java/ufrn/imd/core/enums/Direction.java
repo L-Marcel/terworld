@@ -8,6 +8,7 @@ public enum Direction {
 
   //@ public static invariant LEFT.step == -1;
   //@ public static invariant RIGHT.step == 1;
+  //@ public invariant step == -1 || step == 1;
 
   //@ normal_behavior
   //@ requires step == -1 || step == 1;

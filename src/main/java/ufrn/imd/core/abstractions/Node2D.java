@@ -7,7 +7,11 @@ public abstract class Node2D extends Node {
   protected int layer;
 
   //@ spec_public
-  protected Vector2 position;
+  protected Vector2 position; //@ in processState;
+
+  //@ public represents canProcess =
+  //@   Integer.MIN_VALUE + 3 <= this.position.x() <= Integer.MAX_VALUE - 3
+  //@   && Integer.MIN_VALUE + 1 <= this.position.y() <= Integer.MAX_VALUE - 2;
 
   //@ protected normal_behavior
   //@ ensures this.position == position;

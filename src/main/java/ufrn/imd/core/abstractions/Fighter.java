@@ -7,16 +7,21 @@ import ufrn.imd.core.nodes.Sword;
 import ufrn.imd.core.physics.Vector2;
 
 public abstract class Fighter extends Body2D {
+  //@ public model \datagroup attackState; //@ in processState;
+
   //@ spec_public
-  private Direction facing;
+  private Direction facing; //@ in processState;
 
   //@ spec_public
   private final HealthComponent health;
-
   //@ maps health.hp \into state;
   //@ maps health.hasProtection \into state;
+
   //@ spec_public
   private final AttackComponent attack;
+  //@ maps attack.bufferedSeconds \into attackState;
+  //@ maps attack.state \into attackState;
+  //@ maps attack.remainingSeconds \into attackState;
 
   //@ spec_public
   private final Sword sword;
@@ -70,7 +75,7 @@ public abstract class Fighter extends Body2D {
 
   //@ protected normal_behavior
   //@ ensures !canAttack();
-  //@ assignable attack.bufferedSeconds, attack.state, attack.remainingSeconds;
+  //@ assignable this.attackState;
   protected final void attack() {
     this.attack.request();
   }
