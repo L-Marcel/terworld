@@ -32,17 +32,10 @@ public record Level(
   }
 
   //@ public normal_behavior
-  //@ requires \isAllocated(this) && \isAllocated(nodes);
-  //@ requires player.position instanceof Vector2 && \invariant_for(player.position);
-  //@ requires Integer.MIN_VALUE <= player.position.xValue() + 2 * ufrn.imd.core.enums.Direction.RIGHT.step <= Integer.MAX_VALUE;
-  //@ requires \forall int i; 0 <= i < nodes.size();
-  //@   nodes.get(i) instanceof Node && \isAllocated(nodes.get(i));
+  //@ requires Integer.MIN_VALUE <= player.position.x + 2 * ufrn.imd.core.enums.Direction.RIGHT.step <= Integer.MAX_VALUE;
   //@ requires \forall int i; 0 <= i < nodes.size();
   //@   nodes.get(i) instanceof Enemy ==>
-  //@     ((Enemy) nodes.get(i)).position instanceof Vector2
-  //@     && \invariant_for(((Enemy) nodes.get(i)).position)
-  //@     && \isAllocated(((Enemy) nodes.get(i)).position) &&
-  //@     Integer.MIN_VALUE <= ((Enemy) nodes.get(i)).position.xValue() + 2 * ufrn.imd.core.enums.Direction.RIGHT.step <= Integer.MAX_VALUE;
+  //@     Integer.MIN_VALUE <= ((Enemy) nodes.get(i)).position.x + 2 * ufrn.imd.core.enums.Direction.RIGHT.step <= Integer.MAX_VALUE;
   //@ ensures \result.width() == width();
   //@ ensures \result.height() == height();
   //@ ensures \fresh(\result.player);
@@ -66,7 +59,7 @@ public record Level(
     //@   this.nodes.get(i) == \old(this.nodes.get(i));
     //@ loop_invariant \forall int i; 0 <= i < this.nodes.size();
     //@   this.nodes.get(i) instanceof Enemy ==>
-    //@     Integer.MIN_VALUE <= ((Enemy) this.nodes.get(i)).position.xValue() + 2 * ufrn.imd.core.enums.Direction.RIGHT.step <= Integer.MAX_VALUE;
+    //@     Integer.MIN_VALUE <= ((Enemy) this.nodes.get(i)).position.x + 2 * ufrn.imd.core.enums.Direction.RIGHT.step <= Integer.MAX_VALUE;
     //@ loop_assignable nodes.values;
     //@ decreases this.nodes.size() - \count;
     for (Node node : this.nodes) {
