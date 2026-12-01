@@ -51,6 +51,10 @@ methods=(
   'ufrn.imd.core.Level.height'
   'ufrn.imd.core.Level.empty'
   'ufrn.imd.core.Level.copy'
+  'ufrn.imd.core.Scene.Scene'
+  'ufrn.imd.core.Scene.collect'
+  'ufrn.imd.core.Scene.getNodes'
+  'ufrn.imd.core.physics.CollisionMap[.].*'
 )
 
 openjml --esc --timeout=60 \
@@ -70,4 +74,6 @@ openjml --esc --timeout=60 \
   src/main/java/ufrn/imd/core/physics/Physics.java \
   src/main/java/ufrn/imd/core/nodes/Player.java \
   src/main/java/ufrn/imd/core/nodes/Enemy.java \
-  src/main/java/ufrn/imd/core/Level.java
+  src/main/java/ufrn/imd/core/Level.java \
+  src/main/java/ufrn/imd/core/Scene.java \
+  src/main/java/ufrn/imd/core/physics/CollisionMap.java

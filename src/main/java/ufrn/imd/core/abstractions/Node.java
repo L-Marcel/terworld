@@ -18,8 +18,8 @@ public abstract class Node {
   //@ nullable
   private Node parent;
 
-  //@ public invariant children.size() >= 0;
-  //@ public invariant \typeof(children) == \type(ArrayList<Node>);
+  //@ private invariant children.size() >= 0;
+  //@ private invariant \typeof(children) == \type(ArrayList<Node>);
 
   //@ protected normal_behavior
   //@ ensures freeIsPending == false;
@@ -67,7 +67,7 @@ public abstract class Node {
 
   //@ public normal_behavior
   //@ ensures \result == freeIsPending;
-  //@ pure
+  //@ pure helper
   public final boolean isFreePending() {
     return this.freeIsPending;
   }
@@ -133,10 +133,12 @@ public abstract class Node {
   }
 
   //@ public normal_behavior
+  //@ ensures \fresh(\result);
+  //@ ensures \result.values == this.children.values;
   //@ ensures \result.size() == this.children.size();
   //@ ensures \forall int i; 0 <= i && i < \result.size(); 
   //@   \result.get(i) == this.children.get(i);
-  //@ pure
+  //@ pure helper
   public List<Node> getChildren() {
     return Collections.unmodifiableList(this.children);
   }

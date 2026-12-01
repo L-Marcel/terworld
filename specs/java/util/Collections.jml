@@ -53,6 +53,8 @@ public class Collections {
 
     //@ public normal_behavior
     //@   ensures (* \result.isImmutable *);
+    //@   ensures \fresh(\result);
+    //@   ensures \result.values == list.values;
     //@   ensures \result.size() == list.size();
     //@   ensures (\forall int i; 0 <= i && i < \result.size(); \result.get(i) == list.get(i));
     //@ pure
