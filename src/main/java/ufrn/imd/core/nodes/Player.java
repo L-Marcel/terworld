@@ -34,7 +34,7 @@ public class Player extends Fighter {
 
   //@ public normal_behavior
   //@ ensures \result == this.levelCompleted;
-  //@ pure
+  //@ spec_pure
   public boolean hasCompletedLevel() {
     return this.levelCompleted;
   }
@@ -55,7 +55,7 @@ public class Player extends Fighter {
   //@   ensures this.levelCompleted == \old(this.levelCompleted);
   //@ also
   //@   public normal_behavior
-  //@   requires !this.hasCompletedLevel() && (freeIsPending || health.hp == 0 || health.hp > 1 || health.hasProtection);
+  //@   requires !this.hasCompletedLevel() && (freeIsPending || health.hp <= 0 || health.hp > 1 || health.hasProtection);
   //@   assignable health.hp, health.hasProtection;
   //@   ensures this.levelCompleted == \old(this.levelCompleted);
   @Override

@@ -17,6 +17,8 @@ public class CollisionMap {
   //@ spec_public
   private final Scene scene;
 
+  //@ public invariant \invariant_for(this.content);
+
   //@ public normal_behavior
   //@ ensures this.content == level.content();
   //@ ensures this.scene == scene;

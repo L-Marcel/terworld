@@ -42,7 +42,7 @@ methods=(
   'ufrn.imd.core.abstractions.Body2D.drop'
   'ufrn.imd.core.abstractions.Body2D.setHorizontalSpeed'
   'ufrn.imd.core.abstractions.Body2D.getVerticalSpeed'
-  'ufrn.imd.core.physics.Physics.getCollisionMap'
+  'ufrn.imd.core.physics.Physics[.].*'
   'ufrn.imd.core.nodes.Player.Player'
   'ufrn.imd.core.nodes.Player.hasCompletedLevel'
   'ufrn.imd.core.nodes.Player.completeLevel'
@@ -55,6 +55,7 @@ methods=(
   'ufrn.imd.core.Scene.collect'
   'ufrn.imd.core.Scene.getNodes'
   'ufrn.imd.core.physics.CollisionMap[.].*'
+  'ufrn.imd.core.resolvers.ContactResolver[.].*'
 )
 
 openjml --esc --timeout=60 \
@@ -76,4 +77,5 @@ openjml --esc --timeout=60 \
   src/main/java/ufrn/imd/core/nodes/Enemy.java \
   src/main/java/ufrn/imd/core/Level.java \
   src/main/java/ufrn/imd/core/Scene.java \
-  src/main/java/ufrn/imd/core/physics/CollisionMap.java
+  src/main/java/ufrn/imd/core/physics/CollisionMap.java \
+  src/main/java/ufrn/imd/core/resolvers/ContactResolver.java

@@ -67,7 +67,7 @@ public abstract class Node {
 
   //@ public normal_behavior
   //@ ensures \result == freeIsPending;
-  //@ pure helper
+  //@ spec_pure helper
   public final boolean isFreePending() {
     return this.freeIsPending;
   }

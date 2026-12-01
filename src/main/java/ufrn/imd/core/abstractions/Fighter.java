@@ -127,7 +127,7 @@ public abstract class Fighter extends Body2D {
   }
 
   //@ public normal_behavior
-  //@ requires freeIsPending || health.hp == 0 || health.hasProtection;
+  //@ requires freeIsPending || health.hp <= 0 || health.hasProtection;
   //@ ensures health.hp == \old(health.hp);
   //@ ensures health.hasProtection == \old(health.hasProtection);
   //@ assignable \nothing;
