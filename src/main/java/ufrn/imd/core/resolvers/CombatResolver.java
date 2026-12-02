@@ -13,8 +13,12 @@ import ufrn.imd.core.physics.CollisionMap;
 import ufrn.imd.core.physics.Vector2;
 
 public class CombatResolver {
+  //@ spec_public
   private final CollisionMap collisions;
 
+  //@ public normal_behavior
+  //@ ensures this.collisions == collisions;
+  //@ pure
   public CombatResolver(CollisionMap collisions) {
     this.collisions = collisions;
   }
