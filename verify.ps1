@@ -4,10 +4,14 @@ Push-Location $PSScriptRoot
 try {
   $jlineJar = Join-Path $env:USERPROFILE '.m2/repository/org/jline/jline/4.4.3/jline-4.4.3.jar'
 
-  $files = Get-ChildItem -Path 'src/main/java/ufrn/imd/core', 'src/main/java/ufrn/imd/inputs' -Filter '*.java' -Recurse |
-    Where-Object { $_.Name -ne 'KeyListener.java' } |
-    Sort-Object FullName |
-    ForEach-Object { $_.FullName }
+  $files = @(
+    Get-ChildItem -Path 'src/main/java/ufrn/imd/core', 'src/main/java/ufrn/imd/inputs' -Filter '*.java' -Recurse |
+      Where-Object { $_.Name -ne 'KeyListener.java' } |
+      Sort-Object FullName |
+      ForEach-Object { $_.FullName }
+    'src/main/java/ufrn/imd/Clock.java'
+    'src/main/java/ufrn/imd/Loader.java'
+  )
 
   $methods = @(
     'ufrn.imd.core.abstractions[.].*'
@@ -38,11 +42,7 @@ try {
     'ufrn.imd.core.Game.setLevels'
     'ufrn.imd.inputs.KeyEvent[.].*'
     'ufrn.imd.inputs.Keys[.].*'
-    'ufrn.imd.inputs.Key.Key'
-    'ufrn.imd.inputs.Key.none'
-    'ufrn.imd.inputs.Key.of'
-    'ufrn.imd.inputs.Key.is'
-    'ufrn.imd.inputs.Key.isValid'
+    'ufrn.imd.inputs.Key[.].*'
     'ufrn.imd.inputs.KeyDecoder.KeyDecoder'
     'ufrn.imd.inputs.KeyDecoder.accept'
     'ufrn.imd.inputs.KeyDecoder.number'
@@ -51,6 +51,9 @@ try {
     'ufrn.imd.inputs.Keyboard.accept'
     'ufrn.imd.inputs.Keyboard.poll'
     'ufrn.imd.inputs.Keyboard.isExitRequested'
+    'ufrn.imd.Clock.Clock'
+    'ufrn.imd.Clock.isTick'
+    'ufrn.imd.Loader.loadBlocks'
   )
 
   $methodFilter = $methods -join ';'

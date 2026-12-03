@@ -6,6 +6,9 @@ jline_jar="$HOME/.m2/repository/org/jline/jline/4.4.3/jline-4.4.3.jar"
 
 mapfile -t files < <(
   find src/main/java/ufrn/imd/core src/main/java/ufrn/imd/inputs -name '*.java' ! -name 'KeyListener.java' | sort
+  printf '%s\n' \
+    src/main/java/ufrn/imd/Clock.java \
+    src/main/java/ufrn/imd/Loader.java
 )
 
 methods=(
@@ -37,11 +40,7 @@ methods=(
   'ufrn.imd.core.Game.setLevels'
   'ufrn.imd.inputs.KeyEvent[.].*'
   'ufrn.imd.inputs.Keys[.].*'
-  'ufrn.imd.inputs.Key.Key'
-  'ufrn.imd.inputs.Key.none'
-  'ufrn.imd.inputs.Key.of'
-  'ufrn.imd.inputs.Key.is'
-  'ufrn.imd.inputs.Key.isValid'
+  'ufrn.imd.inputs.Key[.].*'
   'ufrn.imd.inputs.KeyDecoder.KeyDecoder'
   'ufrn.imd.inputs.KeyDecoder.accept'
   'ufrn.imd.inputs.KeyDecoder.number'
@@ -50,6 +49,9 @@ methods=(
   'ufrn.imd.inputs.Keyboard.accept'
   'ufrn.imd.inputs.Keyboard.poll'
   'ufrn.imd.inputs.Keyboard.isExitRequested'
+  'ufrn.imd.Clock.Clock'
+  'ufrn.imd.Clock.isTick'
+  'ufrn.imd.Loader.loadBlocks'
 )
 
 openjml --esc --timeout=60 \
