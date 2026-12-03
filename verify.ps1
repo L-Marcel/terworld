@@ -35,13 +35,8 @@ try {
     'ufrn.imd.core.nodes.Spike[.].*'
     'ufrn.imd.core.nodes.EndOfLevel[.].*'
     'ufrn.imd.core.abstractions.Fighter[.].*'
-    'ufrn.imd.core.nodes.Sword.Sword'
-    'ufrn.imd.core.nodes.Sword.getOwner'
-    'ufrn.imd.core.nodes.Sword.getCells'
-    'ufrn.imd.core.nodes.Sword.markHit'
-    'ufrn.imd.core.nodes.Sword.getFacing'
-    'ufrn.imd.core.nodes.SwordTip.SwordTip'
-    'ufrn.imd.core.nodes.SwordTip.setPosition'
+    'ufrn.imd.core.nodes.Sword[.].*'
+    'ufrn.imd.core.nodes.SwordTip[.].*'
     'ufrn.imd.core.abstractions.Body2D[.].*'
     'ufrn.imd.core.physics.Physics[.].*'
     'ufrn.imd.core.nodes.Player.Player'
@@ -62,6 +57,7 @@ try {
     'ufrn.imd.core.Scene.getNodes'
     'ufrn.imd.core.physics.CollisionMap[.].*'
     'ufrn.imd.core.resolvers.ContactResolver[.].*'
+    'ufrn.imd.core.resolvers.CombatResolver[.].*'
   )
 
   $files = @(
@@ -82,6 +78,7 @@ try {
     'src/main/java/ufrn/imd/core/Scene.java'
     'src/main/java/ufrn/imd/core/physics/CollisionMap.java'
     'src/main/java/ufrn/imd/core/resolvers/ContactResolver.java'
+    'src/main/java/ufrn/imd/core/resolvers/CombatResolver.java'
   )
 
   $methodFilter = $methods -join ';'
