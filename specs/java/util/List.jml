@@ -152,8 +152,23 @@ public interface List<E> extends SequencedCollection<E> {
     //@ pure
     boolean containsAll(Collection<?> c);
 
-    // FIXME
+    /*-RAC@ also public normal_behavior
+      @   requires c != null;
+      @   requires containsNull;
+      @   assignable values;
+      @   ensures values.length == \old(values.length) + c.values.length;
+      @*/
     boolean addAll(Collection<? extends E> c);
+
+    /*-RAC@ public normal_behavior
+      @   requires c != null;
+      @   assignable values;
+      @   ensures values.length == \old(values.length);
+      @   ensures \forall \bigint i; 0 <= i < values.length;
+      @     \exists \bigint j; 0 <= j < \old(values.length);
+      @       values[i] == \old(values[j]);
+      @*/
+    default void sort(/*@ nullable */ Comparator<? super E> c);
 
     // inherited spec
     // FIXME - retains order

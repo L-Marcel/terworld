@@ -52,6 +52,9 @@ public class Grid {
   //@ requires width >= 0;
   //@ assignable \nothing;
   //@ ensures this.width == width && this.cells.length == cells.length;
+  //@ ensures \fresh(this.cells);
+  //@ ensures \forall int i; 0 <= i < this.cells.length;
+  //@   \fresh(this.cells[i]);
   //@ ensures \forall int r; 0 <= r < cells.length;
   //@   (\forall int c; 0 <= c < Math.min(width, cells[r].length);
   //@     this.cells[r][c] == cells[r][c]);
@@ -151,7 +154,13 @@ public class Grid {
   }
 
   //@ public normal_behavior
-  //@ assignable this.cells[*][*];
+  //@ {|
+  //@   requires this.contains(position);
+  //@   assignable this.cells[position.y()][position.x()];
+  //@   also
+  //@   requires !this.contains(position);
+  //@   assignable \nothing;
+  //@ |}
   public boolean put(Vector2 position, char value) {
     if (!this.contains(position))
       return false;
@@ -179,6 +188,9 @@ public class Grid {
   //@ ensures \result.width == this.width;
   //@ ensures \result.cells.length == \old(this.cells.length);
   //@ ensures \fresh(\result);
+  //@ ensures \fresh(\result.cells);
+  //@ ensures \forall int i; 0 <= i < \result.cells.length;
+  //@   \fresh(\result.cells[i]);
   //@ ensures \forall int i; 0 <= i < \result.cells.length;
   //@     \result.cells[i].length == this.cells[i].length;
   //@ ensures \forall int i; 0 <= i < \result.cells.length;

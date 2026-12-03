@@ -56,6 +56,7 @@ try {
     'ufrn.imd.core.resolvers.CombatResolver[.].*'
     'ufrn.imd.core.constants.Comparators[.].*'
     'ufrn.imd.core.rendering.Hud[.].*'
+    'ufrn.imd.core.rendering.Render[.].*'
   )
 
   $files = @(
@@ -79,6 +80,7 @@ try {
     'src/main/java/ufrn/imd/core/resolvers/CombatResolver.java'
     'src/main/java/ufrn/imd/core/constants/Comparators.java'
     'src/main/java/ufrn/imd/core/rendering/Hud.java'
+    'src/main/java/ufrn/imd/core/rendering/Render.java'
   )
 
   $methodFilter = $methods -join ';'
