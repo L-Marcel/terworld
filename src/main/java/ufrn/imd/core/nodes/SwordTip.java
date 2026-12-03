@@ -8,11 +8,10 @@ public class SwordTip extends Node2D {
   //@ spec_public
   private final Sword sword;
 
-  //@ public invariant sword != null && \invariant_for(sword);
-
   //@ public normal_behavior
   //@ requires \invariant_for(sword.owner);
   //@ requires Integer.MIN_VALUE <= sword.position.x() + sword.owner.facing.step() <= Integer.MAX_VALUE;
+  //@ ensures this.sword == sword;
   //@ ensures position.x() == sword.position.x() + sword.owner.facing.step();
   //@ ensures position.y() == sword.position.y();
   //@ ensures layer == 0;
@@ -20,7 +19,7 @@ public class SwordTip extends Node2D {
   //@ ensures !freeIsPending;
   //@ ensures children.size() == 0;
   //@ ensures parent == null;
-  //@ pure helper
+  //@ pure
   public SwordTip(Sword sword) {
     super(sword.getPosition().sum(sword.getFacing().step(), 0));
     this.sword = sword;
@@ -36,7 +35,7 @@ public class SwordTip extends Node2D {
   //@ also
   //@ public normal_behavior
   //@ ensures \result == (sword.owner.facing == Direction.LEFT ? '<' : '>');
-  //@ pure
+  //@ spec_pure
   @Override
   public char getShape() {
     return this.sword.getFacing() == Direction.LEFT ? '<' : '>';
