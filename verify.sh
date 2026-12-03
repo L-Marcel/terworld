@@ -52,6 +52,17 @@ methods=(
   'ufrn.imd.core.constants.Comparators[.].*'
   'ufrn.imd.core.rendering.Hud[.].*'
   'ufrn.imd.core.rendering.Render[.].*'
+  'ufrn.imd.core.World.World'
+  'ufrn.imd.core.World.redraw'
+  'ufrn.imd.core.World.isDead'
+  'ufrn.imd.core.World.isCompleted'
+  'ufrn.imd.core.World.getWindow'
+  'ufrn.imd.core.Game.Game'
+  'ufrn.imd.core.Game.nextLevel'
+  'ufrn.imd.core.Game.restartLevel'
+  'ufrn.imd.core.Game.getWindow'
+  'ufrn.imd.core.Game.isWon'
+  'ufrn.imd.core.Game.setLevels'
 )
 
 openjml --esc --timeout=60 \
@@ -78,4 +89,6 @@ openjml --esc --timeout=60 \
   src/main/java/ufrn/imd/core/resolvers/CombatResolver.java \
   src/main/java/ufrn/imd/core/constants/Comparators.java \
   src/main/java/ufrn/imd/core/rendering/Hud.java \
-  src/main/java/ufrn/imd/core/rendering/Render.java
+  src/main/java/ufrn/imd/core/rendering/Render.java \
+  src/main/java/ufrn/imd/core/World.java \
+  src/main/java/ufrn/imd/core/Game.java

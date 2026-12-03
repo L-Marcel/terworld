@@ -10,12 +10,26 @@ import ufrn.imd.core.rendering.Window;
 import ufrn.imd.core.resolvers.CombatResolver;
 
 public class World {
+  //@ spec_public
   private final Player player;
+  //@ spec_public
   private final Scene scene;
+  //@ spec_public
   private final Physics physics;
+  //@ spec_public
   private final Render render;
+  //@ spec_public
   private final CombatResolver combat;
 
+  //@ public normal_behavior
+  //@ requires initialLevel.canCopy();
+  //@ ensures \fresh(this.player);
+  //@ ensures \fresh(this.scene);
+  //@ ensures \fresh(this.physics);
+  //@ ensures \fresh(this.combat);
+  //@ ensures \fresh(this.render);
+  //@ ensures this.player.position == initialLevel.player().position;
+  //@ pure
   public World(Level initialLevel) {
     Level level = initialLevel.copy();
     this.player = level.player();
@@ -40,18 +54,36 @@ public class World {
     this.scene.removeQueued();
   }
 
+  //@ public normal_behavior
+  //@ assignable this.render.map;
   public void redraw() {
     this.render.redraw();
   }
 
+  //@ public normal_behavior
+  //@ ensures \result == this.player.isDead();
+  //@ spec_pure
   public boolean isDead() {
     return this.player.isDead();
   }
 
+  //@ public normal_behavior
+  //@ ensures \result == this.player.hasCompletedLevel();
+  //@ spec_pure
   public boolean isCompleted() {
     return this.player.hasCompletedLevel();
   }
 
+  //@ public normal_behavior
+  //@ requires 0 <= this.render.level.player().position.x() <= Integer.MAX_VALUE;
+  //@ requires 0 <= this.render.level.player().position.y() <= Integer.MAX_VALUE;
+  //@ ensures (columns <= 0 || rows <= 0) ==> (
+  //@   \result.columns() == 0 && \result.rows() == 0 && \result.content().size() == 0
+  //@ );
+  //@ ensures (columns > 0 && rows > 0) ==> (
+  //@   \result.columns() == columns && \result.rows() == rows
+  //@ );
+  //@ pure
   public Window getWindow(int columns, int rows, boolean won) {
     return this.render.getWindow(columns, rows, won);
   }
