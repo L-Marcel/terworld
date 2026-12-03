@@ -82,10 +82,6 @@ public class CombatResolver {
       if (target.isEmpty() || !(target.get() instanceof Fighter fighter))
         continue;
 
-      /* REMOVER DEPOIS */
-      //@ assume \invariant_for(fighter);
-      //@ assume fighter.health != null;
-
       boolean opponents = owner instanceof Player && fighter instanceof Enemy
         || owner instanceof Enemy && fighter instanceof Player;
 

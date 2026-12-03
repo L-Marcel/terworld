@@ -123,7 +123,7 @@ public abstract class Fighter extends Body2D {
   }
 
   //@ public normal_behavior
-  //@ ensures \result == this.health.isProtected();
+  //@ ensures \result == this.health.hasProtection;
   //@ spec_pure
   public final boolean isProtected() {
     return this.health.isProtected();

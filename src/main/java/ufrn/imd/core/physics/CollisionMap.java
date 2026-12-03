@@ -66,6 +66,8 @@ public class CollisionMap {
   //@ ensures \result.isPresent() ==> !((Body2D) \result.value).freeIsPending;
   //@ ensures \result.isPresent() ==> \invariant_for(((Body2D) \result.value).position);
   //@ ensures \result.isPresent() ==> ((Body2D) \result.value).position.equals(position);
+  //@ ensures \result.isPresent() && \result.value instanceof ufrn.imd.core.abstractions.Fighter ==>
+  //@   ((ufrn.imd.core.abstractions.Fighter) \result.value).health != null;
   //@ pure
   public Optional<Body2D> getBodyAt(Vector2 position, /*@ nullable */ Body2D ignored) {
     //@ loop_invariant 0 <= \count;
