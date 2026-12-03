@@ -22,7 +22,7 @@ public abstract class Tile extends Node2D {
   //@ also
   //@ public normal_behavior
   //@ ensures \result == this.shape;
-  //@ pure
+  //@ spec_pure
   @Override
   public final char getShape() {
     return this.shape;

@@ -54,6 +54,6 @@ public abstract class Node2D extends Node {
   }
 
   //@ public normal_behavior
-  //@ pure
+  //@ spec_pure
   public abstract char getShape();
 }

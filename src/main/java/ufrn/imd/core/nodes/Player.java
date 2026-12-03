@@ -105,7 +105,7 @@ public class Player extends Fighter {
   //@ public normal_behavior
   //@ ensures this.isProtected() ==> (\result == 'o');
   //@ ensures !this.isProtected() ==> (\result == 'O');
-  //@ pure
+  //@ spec_pure
   @Override
   public char getShape() {
     return this.isProtected() ? 'o' : 'O';
