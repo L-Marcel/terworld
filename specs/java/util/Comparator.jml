@@ -1,7 +1,15 @@
 package java.util;
 
+import java.util.function.ToIntFunction;
+
 public interface Comparator<T> {
 
     //@ pure
     int compare(T a, T b);
+
+    //@ public normal_behavior
+    //@   requires keyExtractor != null;
+    //@   ensures \result != null;
+    //@ pure
+    public static <T> Comparator<T> comparingInt(ToIntFunction<? super T> keyExtractor);
 }

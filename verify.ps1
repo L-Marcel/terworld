@@ -19,6 +19,7 @@ try {
     'src/main/java/ufrn/imd/core/components/MovementComponent.java'
     'src/main/java/ufrn/imd/core/enums/AttackState.java'
     'src/main/java/ufrn/imd/core/rendering/Camera.java'
+    'src/main/java/ufrn/imd/core/rendering/Window.java'
     'src/main/java/ufrn/imd/core/enums/Direction.java'
   )
 
@@ -51,6 +52,7 @@ try {
     'ufrn.imd.core.physics.CollisionMap[.].*'
     'ufrn.imd.core.resolvers.ContactResolver[.].*'
     'ufrn.imd.core.resolvers.CombatResolver[.].*'
+    'ufrn.imd.core.constants.Comparators[.].*'
   )
 
   $files = @(
@@ -72,6 +74,7 @@ try {
     'src/main/java/ufrn/imd/core/physics/CollisionMap.java'
     'src/main/java/ufrn/imd/core/resolvers/ContactResolver.java'
     'src/main/java/ufrn/imd/core/resolvers/CombatResolver.java'
+    'src/main/java/ufrn/imd/core/constants/Comparators.java'
   )
 
   $methodFilter = $methods -join ';'

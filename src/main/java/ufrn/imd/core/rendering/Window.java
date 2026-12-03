@@ -7,7 +7,6 @@ public record Window(
   int rows,
   List<String> content
 ) {
-
   //@ public invariant 0 <= columns <= Integer.MAX_VALUE;
   //@ public invariant 0 <= rows <= Integer.MAX_VALUE;
   //@ public invariant content != null;
@@ -20,6 +19,6 @@ public record Window(
   //@ ensures this.rows == rows;
   //@ ensures this.content != null;
   //@ ensures this.content == content;
+  //@ pure
   public Window {}
-
 }

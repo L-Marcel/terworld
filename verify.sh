@@ -20,6 +20,7 @@ openjml --esc --timeout=60 \
   src/main/java/ufrn/imd/core/components/MovementComponent.java \
   src/main/java/ufrn/imd/core/enums/AttackState.java \
   src/main/java/ufrn/imd/core/rendering/Camera.java \
+  src/main/java/ufrn/imd/core/rendering/Window.java \
   src/main/java/ufrn/imd/core/enums/Direction.java
 
 methods=(
@@ -46,6 +47,7 @@ methods=(
   'ufrn.imd.core.physics.CollisionMap[.].*'
   'ufrn.imd.core.resolvers.ContactResolver[.].*'
   'ufrn.imd.core.resolvers.CombatResolver[.].*'
+  'ufrn.imd.core.constants.Comparators[.].*'
 )
 
 openjml --esc --timeout=60 \
@@ -69,4 +71,5 @@ openjml --esc --timeout=60 \
   src/main/java/ufrn/imd/core/Scene.java \
   src/main/java/ufrn/imd/core/physics/CollisionMap.java \
   src/main/java/ufrn/imd/core/resolvers/ContactResolver.java \
-  src/main/java/ufrn/imd/core/resolvers/CombatResolver.java
+  src/main/java/ufrn/imd/core/resolvers/CombatResolver.java \
+  src/main/java/ufrn/imd/core/constants/Comparators.java
