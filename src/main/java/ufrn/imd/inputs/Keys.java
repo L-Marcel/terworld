@@ -19,6 +19,8 @@ public class Keys {
     (int) 'l'
   );
 
+  //@ static_initializer
+
   static {
     // Bloco de inicialização
   }

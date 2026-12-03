@@ -1,12 +1,22 @@
 package ufrn.imd.inputs;
 
 public class KeyDecoder {
+  //@ spec_public
   private final StringBuilder sequence;
 
+  //@ public normal_behavior
+  //@ ensures this.sequence.length() == 0;
+  //@ pure
   public KeyDecoder() {
     this.sequence = new StringBuilder();
   }
 
+  //@ public normal_behavior
+  //@ requires 0 <= code <= Character.MAX_VALUE;
+  //@ requires 0 <= this.sequence.length() <= Keys.MAX_SEQUENCE_LENGTH;
+  //@ ensures 0 <= this.sequence.length() <= Keys.MAX_SEQUENCE_LENGTH;
+  //@ ensures code == 3 ==> (\result.code() == 3 && this.sequence.length() == 0);
+  //@ assignable this.sequence.chars;
   public Key accept(int code) {
     if (code == 3) {
       this.reset();
@@ -40,6 +50,10 @@ public class KeyDecoder {
     return Key.none();
   }
 
+  //@ private normal_behavior
+  //@ requires this.sequence.length() >= 3;
+  //@ assignable \nothing;
+  //@ helper
   private Key decode() {
     String[] fields = this.sequence.substring(2, this.sequence.length() - 1).split(";", -1);
 
@@ -65,11 +79,19 @@ public class KeyDecoder {
     return code < 0 || event < 1 || event > 3 ? Key.none() : new Key(code, type);
   }
 
+  //@ private normal_behavior
+  //@ ensures \result >= -1;
+  //@ ensures value.isEmpty() ==> \result == -1;
+  //@ pure
   private static int number(String value) {
     if (value.isEmpty())
       return -1;
 
     int result = 0;
+    //@ loop_invariant 0 <= i <= value.length();
+    //@ loop_invariant 0 <= result <= 1_000_009;
+    //@ loop_assignable i, result;
+    //@ decreases value.length() - i;
     for (int i = 0; i < value.length(); i++) {
       char digit = value.charAt(i);
       if (digit < '0' || digit > '9' || result > 100_000)
@@ -80,6 +102,9 @@ public class KeyDecoder {
     return result;
   }
 
+  //@ public normal_behavior
+  //@ ensures this.sequence.length() == 0;
+  //@ assignable this.sequence.chars;
   public void reset() {
     this.sequence.setLength(0);
   }

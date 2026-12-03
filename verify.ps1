@@ -2,7 +2,10 @@ $ErrorActionPreference = 'Stop'
 
 Push-Location $PSScriptRoot
 try {
-  $files = Get-ChildItem -Path 'src/main/java/ufrn/imd/core' -Filter '*.java' -Recurse |
+  $jlineJar = Join-Path $env:USERPROFILE '.m2/repository/org/jline/jline/4.4.3/jline-4.4.3.jar'
+
+  $files = Get-ChildItem -Path 'src/main/java/ufrn/imd/core', 'src/main/java/ufrn/imd/inputs' -Filter '*.java' -Recurse |
+    Where-Object { $_.Name -ne 'KeyListener.java' } |
     Sort-Object FullName |
     ForEach-Object { $_.FullName }
 
@@ -33,11 +36,26 @@ try {
     'ufrn.imd.core.Game.getWindow'
     'ufrn.imd.core.Game.isWon'
     'ufrn.imd.core.Game.setLevels'
+    'ufrn.imd.inputs.KeyEvent[.].*'
+    'ufrn.imd.inputs.Keys[.].*'
+    'ufrn.imd.inputs.Key.Key'
+    'ufrn.imd.inputs.Key.none'
+    'ufrn.imd.inputs.Key.of'
+    'ufrn.imd.inputs.Key.is'
+    'ufrn.imd.inputs.Key.isValid'
+    'ufrn.imd.inputs.KeyDecoder.KeyDecoder'
+    'ufrn.imd.inputs.KeyDecoder.accept'
+    'ufrn.imd.inputs.KeyDecoder.number'
+    'ufrn.imd.inputs.KeyDecoder.reset'
+    'ufrn.imd.inputs.Keyboard.Keyboard'
+    'ufrn.imd.inputs.Keyboard.accept'
+    'ufrn.imd.inputs.Keyboard.poll'
+    'ufrn.imd.inputs.Keyboard.isExitRequested'
   )
 
   $methodFilter = $methods -join ';'
 
-  & openjml --esc --timeout=60 --smt-strings=false --source-path src/main/java "--method=$methodFilter" @files
+  & openjml --esc --timeout=60 --smt-strings=false --class-path $jlineJar --source-path src/main/java "--method=$methodFilter" @files
   if ($LASTEXITCODE -ne 0) {
     exit $LASTEXITCODE
   }

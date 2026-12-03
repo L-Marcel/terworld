@@ -4,34 +4,63 @@ public record Key(
   int code,
   KeyEvent event
 ) {
+  //@ public normal_behavior
+  //@ ensures this.code == code;
+  //@ ensures this.event == event;
+  //@ pure
   public Key {}
 
+  //@ public normal_behavior
+  //@ ensures this.code == code;
+  //@ ensures this.event == KeyEvent.TEXT;
+  //@ pure
   public Key(int code) {
     this(code, KeyEvent.TEXT);
   }
 
+  //@ public normal_behavior
+  //@ ensures \result.code() == -1;
+  //@ ensures \result.event() == KeyEvent.TEXT;
+  //@ pure
   public static Key none() {
     return new Key(-1);
   }
 
+  //@ public normal_behavior
+  //@ ensures \result.code() == code;
+  //@ ensures \result.event() == KeyEvent.TEXT;
+  //@ pure
   public static Key of(int code) {
     return new Key(code);
   }
 
+  //@ public normal_behavior
+  //@ ensures \result.code() == (int) character;
+  //@ ensures \result.event() == KeyEvent.TEXT;
+  //@ pure
   public static Key of(char character) {
     return new Key(
       (int) character
     );
   }
 
+  //@ public normal_behavior
+  //@ ensures \result == (this.code == (int) character);
+  //@ spec_pure
   public boolean is(char character) {
     return this.is((int) character);
   }
 
+  //@ public normal_behavior
+  //@ ensures \result == (this.code == code);
+  //@ spec_pure
   public boolean is(int code) {
     return this.code == code;
   }
 
+  //@ public normal_behavior
+  //@ ensures \result == Keys.VALIDS.contains(this.code);
+  //@ spec_pure
   public boolean isValid() {
     return Keys.VALIDS.contains(this.code);
   }

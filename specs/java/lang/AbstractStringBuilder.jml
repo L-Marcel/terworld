@@ -39,7 +39,11 @@ abstract class AbstractStringBuilder implements Appendable,CharSequence {
 //    private int newCapacity(int);
 //    private int hugeCapacity(int);
 //    public void trimToSize();
-//    public void setLength(int);
+//@ public normal_behavior
+//@   requires newLength >= 0;
+//@   assignable chars;
+//@   ensures chars.length == newLength;
+    public void setLength(int newLength);
 //    public char charAt(int);
 //    public int codePointAt(int);
 //    public int codePointBefore(int);
