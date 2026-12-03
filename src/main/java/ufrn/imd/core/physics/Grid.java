@@ -7,16 +7,16 @@ public class Grid {
   //@ spec_public
   private final char[][] cells;
 
-  //@ public invariant 0 <= width <= Integer.MAX_VALUE;
-  //@ public invariant 0 <= cells.length <= Integer.MAX_VALUE;
+  //@ public invariant 0 <= width <= Integer.MAX_VALUE - 6;
+  //@ public invariant 0 <= cells.length <= Integer.MAX_VALUE - 6;
   //@ public invariant \forall int i; 0 <= i < cells.length;
   //@  cells[i].length == width;
   //@ public invariant \forall int i, j; 0 <= i < j < cells.length;
   //@  cells[i] != cells[j];
 
   //@ public normal_behavior
-  //@ requires width >= 0;
-  //@ requires height >= 0;
+  //@ requires 0 <= width <= Integer.MAX_VALUE - 6;
+  //@ requires 0 <= height <= Integer.MAX_VALUE - 6;
   //@ ensures this.width == width;
   //@ ensures this.cells.length == height;
   //@ ensures \fresh(this.cells);
@@ -44,12 +44,15 @@ public class Grid {
   }
 
   //@ public normal_behavior
+  //@ requires cells.length <= Integer.MAX_VALUE - 6;
+  //@ requires \forall int i; 0 <= i < cells.length; cells[i].length <= Integer.MAX_VALUE - 6;
   public Grid(char[][] cells) {
     this(widthOf(cells), cells);
   }
 
   //@ private normal_behavior
-  //@ requires width >= 0;
+  //@ requires 0 <= width <= Integer.MAX_VALUE - 6;
+  //@ requires cells.length <= Integer.MAX_VALUE - 6;
   //@ assignable \nothing;
   //@ ensures this.width == width && this.cells.length == cells.length;
   //@ ensures \fresh(this.cells);
@@ -89,6 +92,7 @@ public class Grid {
   //@   \result >= cells[i].length;
   //@ ensures (cells.length > 0) ==> \exists int i; 0 <= i < cells.length;
   //@   \result == cells[i].length;
+  //@ ensures (cells.length == 0) ==> \result == 0;
   //@ ensures \result >= 0;
   //@ spec_pure
   private static int widthOf(char[][] cells) {
@@ -98,6 +102,7 @@ public class Grid {
     if (cells != null) {
       //@ loop_invariant 0 <= row <= cells.length;
       //@ loop_invariant width >= 0;
+      //@ loop_invariant row == 0 ==> width == 0;
       //@ loop_invariant \forall int i; 0 <= i < row;
       //@     width >= cells[i].length;
       //@ loop_invariant (row > 0) ==> (

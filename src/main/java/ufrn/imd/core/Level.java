@@ -18,20 +18,24 @@ public record Level(
 ) {
   //@ public normal_behavior
   //@ ensures \result <==> (
-  //@   Integer.MIN_VALUE <= player.position.x + 2 * ufrn.imd.core.enums.Direction.RIGHT.step <= Integer.MAX_VALUE
+  //@   Integer.MIN_VALUE + 6 <= player.position.x <= Integer.MAX_VALUE - 6
+  //@   && Integer.MIN_VALUE + 6 <= player.position.y <= Integer.MAX_VALUE - 6
   //@   && (\forall \bigint i; 0 <= i < nodes.values.length;
   //@     nodes.values[i] != null && nodes.values[i] instanceof Node)
   //@   && (\forall \bigint i; 0 <= i < nodes.values.length;
   //@     nodes.values[i] instanceof Enemy ==>
-  //@       Integer.MIN_VALUE <= ((Enemy) nodes.values[i]).position.x + 2 * ufrn.imd.core.enums.Direction.RIGHT.step <= Integer.MAX_VALUE)
+  //@       Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.x <= Integer.MAX_VALUE - 6
+  //@       && Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.y <= Integer.MAX_VALUE - 6)
   //@ );
   //@ public model strictly_pure boolean canCopy() {
-  //@   return Integer.MIN_VALUE <= player.position.x + 2 * ufrn.imd.core.enums.Direction.RIGHT.step <= Integer.MAX_VALUE
+  //@   return Integer.MIN_VALUE + 6 <= player.position.x <= Integer.MAX_VALUE - 6
+  //@     && Integer.MIN_VALUE + 6 <= player.position.y <= Integer.MAX_VALUE - 6
   //@     && (\forall \bigint i; 0 <= i < nodes.values.length;
   //@       nodes.values[i] != null && nodes.values[i] instanceof Node)
   //@     && (\forall \bigint i; 0 <= i < nodes.values.length;
   //@       nodes.values[i] instanceof Enemy ==>
-  //@         Integer.MIN_VALUE <= ((Enemy) nodes.values[i]).position.x + 2 * ufrn.imd.core.enums.Direction.RIGHT.step <= Integer.MAX_VALUE);
+  //@         Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.x <= Integer.MAX_VALUE - 6
+  //@         && Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.y <= Integer.MAX_VALUE - 6);
   //@ }
 
   //@ public normal_behavior
@@ -76,7 +80,8 @@ public record Level(
     //@   this.nodes.get(i) == \old(this.nodes.get(i));
     //@ loop_invariant \forall int i; 0 <= i < this.nodes.size();
     //@   this.nodes.get(i) instanceof Enemy ==>
-    //@     Integer.MIN_VALUE <= ((Enemy) this.nodes.get(i)).position.x + 2 * ufrn.imd.core.enums.Direction.RIGHT.step <= Integer.MAX_VALUE;
+    //@     Integer.MIN_VALUE + 6 <= ((Enemy) this.nodes.get(i)).position.x <= Integer.MAX_VALUE - 6
+    //@     && Integer.MIN_VALUE + 6 <= ((Enemy) this.nodes.get(i)).position.y <= Integer.MAX_VALUE - 6;
     //@ loop_invariant \forall \bigint i; 0 <= i < nodes.values.length;
     //@   nodes.values[i] != null && nodes.values[i] instanceof Node;
     //@ loop_assignable nodes.values;

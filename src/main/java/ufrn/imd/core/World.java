@@ -21,6 +21,8 @@ public class World {
   //@ spec_public
   private final CombatResolver combat;
 
+  //@ public invariant \invariant_for(this.scene);
+
   //@ public normal_behavior
   //@ requires initialLevel.canCopy();
   //@ ensures \fresh(this.player);
@@ -42,7 +44,14 @@ public class World {
     this.render = new Render(level, this.scene);
   }
 
+  //@ public behavior
+  //@ assignable \everything;
+  //@ signals_only RuntimeException;
   public void process(Controls controls) {
+    //@ loop_invariant 0 <= \count;
+    //@ loop_invariant \invariant_for(this.scene);
+    //@ loop_invariant \invariant_for(this.physics);
+    //@ loop_assignable \everything;
     for (Node node : this.scene.getNodes()) {
       if (node instanceof Fighter fighter)
         fighter.beginTick();
@@ -68,7 +77,7 @@ public class World {
   }
 
   //@ public normal_behavior
-  //@ ensures \result == this.player.hasCompletedLevel();
+  //@ ensures \result == this.player.levelCompleted;
   //@ spec_pure
   public boolean isCompleted() {
     return this.player.hasCompletedLevel();

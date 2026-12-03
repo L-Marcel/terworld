@@ -15,7 +15,12 @@ public abstract class Body2D extends Node2D {
   //@ maps movement.horizontalDelay \into horizontalMovement;
   //@ maps movement.verticalSpeed \into verticalMovement;
 
+  //@ public invariant Integer.MIN_VALUE + 6 <= this.position.x() <= Integer.MAX_VALUE - 6;
+  //@ public invariant Integer.MIN_VALUE + 6 <= this.position.y() <= Integer.MAX_VALUE - 6;
+
   //@ protected normal_behavior
+  //@ requires Integer.MIN_VALUE + 6 <= position.x() <= Integer.MAX_VALUE - 6;
+  //@ requires Integer.MIN_VALUE + 6 <= position.y() <= Integer.MAX_VALUE - 6;
   //@ ensures this.position == position;
   //@ ensures this.layer == layer;
   //@ ensures !freeIsPending;
@@ -67,7 +72,6 @@ public abstract class Body2D extends Node2D {
 
   //@ also
   //@ public normal_behavior
-  //@ requires canProcess;
   //@ ensures \old(this.position.x()) - 1 <= this.position.x() <= \old(this.position.x()) + 1;
   //@ ensures \old(this.position.y()) - 1 <= this.position.y() <= \old(this.position.y()) + 1;
   //@ ensures (!this.freeIsPending && this.position.y() == \old(this.position.y())) ==>

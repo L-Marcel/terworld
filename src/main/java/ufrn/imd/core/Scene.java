@@ -24,27 +24,52 @@ public class Scene {
     this.roots = new ArrayList<>(roots);
   }
 
+  //@ public normal_behavior
+  //@ ensures \invariant_for(physics);
+  //@ assignable \everything;
   public void processRoots(Controls controls, Physics physics) {
+    //@ loop_invariant 0 <= \count;
+    //@ loop_invariant \invariant_for(this);
+    //@ loop_invariant \invariant_for(physics);
+    //@ loop_assignable \everything;
     for (Node node : this.roots) {
       if (!node.isFreePending())
         node.process(controls, physics);
     }
   }
 
+  //@ public normal_behavior
+  //@ ensures \invariant_for(physics);
+  //@ assignable \everything;
   public void processChildren(Controls controls, Physics physics) {
+    //@ loop_invariant 0 <= \count;
+    //@ loop_invariant \invariant_for(this);
+    //@ loop_invariant \invariant_for(physics);
+    //@ loop_assignable \everything;
     for (Node node : this.roots) {
       if (!node.isFreePending()) {
+        //@ loop_invariant 0 <= \count;
+        //@ loop_invariant \invariant_for(this);
+        //@ loop_invariant \invariant_for(physics);
+        //@ loop_assignable \everything;
         for (Node child : node.getChildren())
           this.process(child, controls, physics);
       }
     }
   }
 
+  //@ private normal_behavior
+  //@ ensures \invariant_for(physics);
+  //@ assignable \everything;
   private void process(Node node, Controls controls, Physics physics) {
     if (node.isFreePending())
       return;
 
     node.process(controls, physics);
+    //@ loop_invariant 0 <= \count;
+    //@ loop_invariant \invariant_for(this);
+    //@ loop_invariant \invariant_for(physics);
+    //@ loop_assignable \everything;
     for (Node child : node.getChildren())
       this.process(child, controls, physics);
   }

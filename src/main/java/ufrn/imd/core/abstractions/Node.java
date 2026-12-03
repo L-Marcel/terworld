@@ -8,7 +8,6 @@ import ufrn.imd.core.Controls;
 import ufrn.imd.core.physics.Physics;
 
 public abstract class Node {
-  //@ public model boolean canProcess;
   //@ public model \datagroup processState;
   //@ public model \datagroup state; //@ in processState;
 
@@ -128,7 +127,6 @@ public abstract class Node {
   }
 
   //@ public normal_behavior
-  //@ requires canProcess;
   //@ assignable this.processState;
   public void process(Controls controls, Physics physics) {}
 }

@@ -29,14 +29,11 @@
     //@ maps tip.parent \into processState;
     //@ maps tip.position \into processState;
 
-    //@ public invariant \invariant_for(owner);
+    //@ private invariant \invariant_for(owner);
     //@ private invariant \typeof(hitTargets) == \type(HashSet<Fighter>);
     //@ private invariant cells.size() <= 2;
     //@ private invariant \forall int i; 0 <= i && i < cells.size();
     //@   cells.get(i) != null && cells.get(i) instanceof Vector2;
-
-    //@ public represents canProcess =
-    //@   Integer.MIN_VALUE <= this.owner.position.x() + 2 * this.owner.facing.step() <= Integer.MAX_VALUE;
 
     //@ public normal_behavior
     //@ requires Integer.MIN_VALUE <= (
@@ -89,7 +86,6 @@
 
     //@ also
     //@ public normal_behavior
-    //@ requires canProcess;
     //@ ensures this.position.x() == this.owner.position.x() + this.owner.facing.step();
     //@ ensures this.position.y() == this.owner.position.y();
     //@ ensures !this.owner.isAttacking() ==> this.getCells().size() == 0;

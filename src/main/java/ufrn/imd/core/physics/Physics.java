@@ -11,6 +11,7 @@ public class Physics {
   private final ContactResolver contacts;
 
   //@ public invariant this.contacts.collisions == this.collisions;
+  //@ public invariant \invariant_for(this.collisions);
 
   //@ public normal_behavior
   //@ ensures this.collisions == collisions;
@@ -36,6 +37,10 @@ public class Physics {
   //@   \old(body.position.y()) <= \result.y() <= \old(body.position.y()) + velocity.y();
   //@ ensures velocity.y() <= 0 ==>
   //@   \old(body.position.y()) + velocity.y() <= \result.y() <= \old(body.position.y());
+  //@ ensures \result == \old(body.position) || (
+  //@   0 <= \result.x() < this.collisions.content.width
+  //@   && 0 <= \result.y() < this.collisions.content.cells.length
+  //@ );
   //@ {|
   //@   requires !this.contacts.canContinue(body);
   //@   assignable \nothing;
@@ -66,6 +71,10 @@ public class Physics {
   //@ ensures !horizontal ==> \result.x() == position.x();
   //@ ensures !horizontal && distance >= 0 ==> position.y() <= \result.y() <= position.y() + distance;
   //@ ensures !horizontal && distance <= 0 ==> position.y() + distance <= \result.y() <= position.y();
+  //@ ensures \result == position || (
+  //@   0 <= \result.x() < this.collisions.content.width
+  //@   && 0 <= \result.y() < this.collisions.content.cells.length
+  //@ );
   //@ assignable body.state;
   private Vector2 resolveAxis(Body2D body, Vector2 position, int distance, boolean horizontal) {
     int step = Integer.signum(distance);
@@ -73,6 +82,10 @@ public class Physics {
     //@ loop_invariant distance >= 0 ==> 0 <= remaining <= distance;
     //@ loop_invariant distance <= 0 ==> distance <= remaining <= 0;
     //@ loop_invariant remaining == distance ==> position == \old(position);
+    //@ loop_invariant position == \old(position) || (
+    //@   0 <= position.x() < this.collisions.content.width
+    //@   && 0 <= position.y() < this.collisions.content.cells.length
+    //@ );
     //@ loop_invariant horizontal ==> position.y() == \old(position.y());
     //@ loop_invariant horizontal ==> position.x() + remaining == \old(position.x()) + distance;
     //@ loop_invariant !horizontal ==> position.x() == \old(position.x());

@@ -27,7 +27,8 @@ public abstract class Fighter extends Body2D {
   private final Sword sword;
 
   //@ protected normal_behavior
-  //@ requires Integer.MIN_VALUE <= position.x() + 2 * Direction.RIGHT.step() <= Integer.MAX_VALUE;
+  //@ requires Integer.MIN_VALUE + 6 <= position.x() <= Integer.MAX_VALUE - 6;
+  //@ requires Integer.MIN_VALUE + 6 <= position.y() <= Integer.MAX_VALUE - 6;
   //@ ensures this.position == position;
   //@ ensures this.layer == layer;
   //@ ensures this.facing == Direction.RIGHT;
@@ -117,7 +118,7 @@ public abstract class Fighter extends Body2D {
 
   //@ public normal_behavior
   //@ ensures \result == (this.health.hp == 0);
-  //@ spec_pure
+  //@ spec_pure helper
   public final boolean isDead() {
     return this.health.isDead();
   }
@@ -131,6 +132,7 @@ public abstract class Fighter extends Body2D {
 
   //@ public normal_behavior
   //@ assignable health.hasProtection, attack.bufferedSeconds, attack.state, attack.remainingSeconds;
+  //@ helper
   public final void beginTick() {
     this.health.beginTick();
     this.attack.beginTick();

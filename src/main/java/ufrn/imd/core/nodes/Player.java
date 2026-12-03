@@ -23,7 +23,8 @@ public class Player extends Fighter {
   //@ maps jump.coyoteSeconds \into jumpState;
 
   //@ public normal_behavior
-  //@ requires Integer.MIN_VALUE <= position.x() + 2 * Direction.RIGHT.step() <= Integer.MAX_VALUE;
+  //@ requires Integer.MIN_VALUE + 6 <= position.x() <= Integer.MAX_VALUE - 6;
+  //@ requires Integer.MIN_VALUE + 6 <= position.y() <= Integer.MAX_VALUE - 6;
   //@ ensures this.position == position;
   //@ ensures !this.levelCompleted;
   //@ pure
@@ -78,7 +79,6 @@ public class Player extends Fighter {
 
   //@ also
   //@ public normal_behavior
-  //@ requires canProcess;
   //@ ensures \old(this.position.x()) - 1 <= this.position.x() <= \old(this.position.x()) + 1;
   //@ ensures \old(this.position.y()) - 1 <= this.position.y() <= \old(this.position.y()) + 1;
   //@ ensures (!this.freeIsPending && this.position.y() == \old(this.position.y())) ==>
