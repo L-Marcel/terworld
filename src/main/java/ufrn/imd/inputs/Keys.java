@@ -20,8 +20,4 @@ public class Keys {
   );
 
   //@ static_initializer
-
-  static {
-    // Bloco de inicialização
-  }
 }

@@ -5,22 +5,31 @@ import ufrn.imd.core.Controls;
 public class Keyboard {
   //@ spec_public
   private boolean left;
+
   //@ spec_public
   private boolean right;
+
   //@ spec_public
   private boolean down;
+
   //@ spec_public
   private int lastDirection;
+
   //@ spec_public
   private long leftExpires;
+
   //@ spec_public
   private long rightExpires;
+
   //@ spec_public
   private long downExpires;
+
   //@ spec_public
   private boolean jump;
+
   //@ spec_public
   private boolean attack;
+
   //@ spec_public
   private boolean exit;
 
