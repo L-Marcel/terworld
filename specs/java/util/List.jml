@@ -139,6 +139,9 @@ public interface List<E> extends SequencedCollection<E> {
       @   ensures \result == \old(contains(o));
       @   ensures \result ==> values.length == \old(values.length) - 1;
       @   ensures !\result ==> values == \old(values);
+      @   ensures \forall \bigint i; 0 <= i < values.length;
+      @     \exists \bigint j; 0 <= j < \old(values.length);
+      @       values[i] == \old(values[j]);
       @   ensures \not_modified(containsNull);
       @   signals_only RuntimeException;
       @   signals (RuntimeException e) \typeof(this) != \type(java.util.ArrayList<E>);

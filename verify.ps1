@@ -49,10 +49,13 @@ try {
     'ufrn.imd.core.Scene.Scene'
     'ufrn.imd.core.Scene.collect'
     'ufrn.imd.core.Scene.getNodes'
+    'ufrn.imd.core.Scene.removeQueued'
+    'ufrn.imd.core.Scene.removeQueuedChildren'
     'ufrn.imd.core.physics.CollisionMap[.].*'
     'ufrn.imd.core.resolvers.ContactResolver[.].*'
     'ufrn.imd.core.resolvers.CombatResolver[.].*'
     'ufrn.imd.core.constants.Comparators[.].*'
+    'ufrn.imd.core.rendering.Hud[.].*'
   )
 
   $files = @(
@@ -75,6 +78,7 @@ try {
     'src/main/java/ufrn/imd/core/resolvers/ContactResolver.java'
     'src/main/java/ufrn/imd/core/resolvers/CombatResolver.java'
     'src/main/java/ufrn/imd/core/constants/Comparators.java'
+    'src/main/java/ufrn/imd/core/rendering/Hud.java'
   )
 
   $methodFilter = $methods -join ';'

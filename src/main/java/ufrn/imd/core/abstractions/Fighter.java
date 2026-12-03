@@ -102,15 +102,15 @@ public abstract class Fighter extends Body2D {
   }
 
   //@ public normal_behavior
-  //@ ensures \result == this.health.getHp();
+  //@ ensures \result == this.health.hp;
   //@ spec_pure
   public final int getHp() {
     return this.health.getHp();
   }
 
   //@ public normal_behavior
-  //@ ensures \result == this.health.getMaxHp();
-  //@ pure
+  //@ ensures \result == this.health.maxHp;
+  //@ spec_pure
   public final int getMaxHp() {
     return this.health.getMaxHp();
   }

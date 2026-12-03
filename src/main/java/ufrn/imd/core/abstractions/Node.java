@@ -86,6 +86,9 @@ public abstract class Node {
   //@   \exists int i; 0 <= i < \old(this.children.size());
   //@     \old(this.children.get(i)) == node
   //@ ) ==> node.parent == null;
+  //@ ensures \forall \bigint i; 0 <= i < this.children.values.length;
+  //@   \exists \bigint j; 0 <= j < \old(this.children.values.length);
+  //@     this.children.values[i] == \old(this.children.values[j]);
   //@ assignable children.values, node.parent;
   public final void removeChild(Node node) {
     //@ ghost \bigint count = 0;
@@ -93,6 +96,9 @@ public abstract class Node {
     //@ loop_invariant this.children.size() == \old(this.children.size()) - count;
     //@ loop_invariant (count > 0) ==> node.parent == null;
     //@ loop_invariant (count > 0) || (this.children.values == \old(this.children.values));
+    //@ loop_invariant \forall \bigint i; 0 <= i < this.children.values.length;
+    //@   \exists \bigint j; 0 <= j < \old(this.children.values.length);
+    //@     this.children.values[i] == \old(this.children.values[j]);
     //@ loop_assignable this.children.values, 
     //@   node.parent, count;
     //@ decreases \old(this.children.size()) - count;

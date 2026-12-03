@@ -49,8 +49,13 @@ public class Scene {
       this.process(child, controls, physics);
   }
 
+  //@ public behavior
+  //@ assignable \everything;
+  //@ signals_only RuntimeException;
   public void removeQueued() {
     Iterator<Node> nodes = this.roots.iterator();
+    //@ loop_invariant \invariant_for(this);
+    //@ loop_assignable \everything;
     while (nodes.hasNext()) {
       Node node = nodes.next();
       this.removeQueuedChildren(node);
@@ -59,8 +64,13 @@ public class Scene {
     }
   }
 
+  //@ private normal_behavior
+  //@ assignable \everything;
   private void removeQueuedChildren(Node node) {
-    for (Node child : List.copyOf(node.getChildren())) {
+    //@ loop_invariant 0 <= \count;
+    //@ loop_invariant \invariant_for(this);
+    //@ loop_assignable \everything;
+    for (Node child : new ArrayList<>(node.getChildren())) {
       this.removeQueuedChildren(child);
       if (child.isFreePending())
         node.removeChild(child);
