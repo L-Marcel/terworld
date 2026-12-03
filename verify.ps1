@@ -5,7 +5,7 @@ try {
   $jlineJar = Join-Path $env:USERPROFILE '.m2/repository/org/jline/jline/4.4.3/jline-4.4.3.jar'
 
   $files = @(
-    Get-ChildItem -Path 'src/main/java/ufrn/imd/core', 'src/main/java/ufrn/imd/inputs' -Filter '*.java' -Recurse |
+    Get-ChildItem -Path 'src/main/java/ufrn/imd/core', 'src/main/java/ufrn/imd/inputs', 'src/main/java/ufrn/imd/outputs' -Filter '*.java' -Recurse |
       Where-Object { $_.Name -ne 'KeyListener.java' } |
       Sort-Object FullName |
       ForEach-Object { $_.FullName }
@@ -54,6 +54,7 @@ try {
     'ufrn.imd.Clock.Clock'
     'ufrn.imd.Clock.isTick'
     'ufrn.imd.Loader.loadBlocks'
+    'ufrn.imd.outputs.Screen[.].*'
   )
 
   $methodFilter = $methods -join ';'

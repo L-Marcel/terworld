@@ -1083,6 +1083,12 @@ public final class String
 
     
     //@ public normal_behavior
+    //@   requires count >= 0;
+    //@   ensures \fresh(\result);
+    //@ pure
+    public /*@ non_null @*/ String repeat(int count);
+
+    //@ public normal_behavior
     //@   requires true; // Ignoring bad formatting
     //@ pure
     public static String format(String format, Object ... args);

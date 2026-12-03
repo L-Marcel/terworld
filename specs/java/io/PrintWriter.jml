@@ -26,7 +26,11 @@ public class PrintWriter extends Writer{
     public void print(float f);
     public void print(double d);
     public void print(char[] ca);
+    //@ public normal_behavior
+    //@   assignable outputText;
     public void print(java.lang.String s);
+    //@ public normal_behavior
+    //@   assignable outputText;
     public void print(java.lang.Object o);
     public void println();
     public void println(boolean b);

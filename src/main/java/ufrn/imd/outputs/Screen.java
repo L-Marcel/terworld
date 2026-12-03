@@ -7,8 +7,12 @@ import ufrn.imd.core.rendering.Window;
 import ufrn.imd.inputs.Keys;
 
 public class Screen implements AutoCloseable {
+  //@ spec_public
   private final Terminal terminal;
 
+  //@ public normal_behavior
+  //@ ensures this.terminal == terminal;
+  //@ assignable terminal.objectState, terminal.terminalWriter.outputText;
   public Screen(Terminal terminal) {
     this.terminal = terminal;
     this.terminal.puts(Capability.enter_ca_mode);
@@ -18,6 +22,10 @@ public class Screen implements AutoCloseable {
     this.terminal.flush();
   }
 
+  //@ public normal_behavior
+  //@ requires \forall \bigint i; 0 <= i < window.content().values.length;
+  //@   window.content().values[i] != null && window.content().values[i] instanceof String;
+  //@ assignable this.terminal.objectState, this.terminal.terminalWriter.outputText;
   public void draw(Window window, boolean showHelp) {
     int columns = this.terminal.getColumns();
     int rows = this.terminal.getRows();
@@ -27,6 +35,10 @@ public class Screen implements AutoCloseable {
 
     List<String> lines = window.content();
     StringBuilder frame = new StringBuilder();
+    //@ loop_invariant 0 <= row <= rows;
+    //@ loop_invariant \fresh(frame);
+    //@ loop_assignable row, frame.chars;
+    //@ decreases rows - row;
     for (int row = 0; row < rows; row++) {
       String line = showHelp && row == rows - 1 ? Keys.HELP : row < lines.size() ? lines.get(row) : "";
       int length = Math.min(columns, line.length());
@@ -43,6 +55,9 @@ public class Screen implements AutoCloseable {
     this.terminal.flush();
   }
 
+  //@ also
+  //@ public normal_behavior
+  //@ assignable this.terminal.objectState, this.terminal.terminalWriter.outputText;
   @Override
   public void close() {
     this.terminal.writer().print(Keys.EXIT_EVENT_MODE);

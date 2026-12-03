@@ -5,7 +5,7 @@ set -euo pipefail
 jline_jar="$HOME/.m2/repository/org/jline/jline/4.4.3/jline-4.4.3.jar"
 
 mapfile -t files < <(
-  find src/main/java/ufrn/imd/core src/main/java/ufrn/imd/inputs -name '*.java' ! -name 'KeyListener.java' | sort
+  find src/main/java/ufrn/imd/core src/main/java/ufrn/imd/inputs src/main/java/ufrn/imd/outputs -name '*.java' ! -name 'KeyListener.java' | sort
   printf '%s\n' \
     src/main/java/ufrn/imd/Clock.java \
     src/main/java/ufrn/imd/Loader.java
@@ -52,6 +52,7 @@ methods=(
   'ufrn.imd.Clock.Clock'
   'ufrn.imd.Clock.isTick'
   'ufrn.imd.Loader.loadBlocks'
+  'ufrn.imd.outputs.Screen[.].*'
 )
 
 openjml --esc --timeout=60 \
