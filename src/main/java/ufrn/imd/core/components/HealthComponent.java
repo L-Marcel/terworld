@@ -40,7 +40,8 @@ public class HealthComponent {
   }
 
   //@ public normal_behavior
-  //@  requires hp > 0 && !hasProtection;
+  //@  requires hp > 0;
+  //@  requires !hasProtection;
   //@  ensures \result;
   //@  ensures this.hp == \old(this.hp) - 1;
   //@  ensures (this.hp > 0) ==> hasProtection;

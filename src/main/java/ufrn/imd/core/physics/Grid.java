@@ -55,7 +55,8 @@ public class Grid {
   //@  requires 0 <= width <= Integer.MAX_VALUE - 6;
   //@  requires cells.length <= Integer.MAX_VALUE - 6;
   //@  assignable \nothing;
-  //@  ensures this.width == width && this.cells.length == cells.length;
+  //@  ensures this.width == width;
+  //@  ensures this.cells.length == cells.length;
   //@  ensures \fresh(this.cells);
   //@  ensures \forall int i; 0 <= i < this.cells.length;
   //@    \fresh(this.cells[i]);
@@ -140,8 +141,8 @@ public class Grid {
 
   //@ public normal_behavior
   //@  ensures \result == (
-  //@    0 <= position.x() && position.x() < this.width
-  //@    && 0 <= position.y() && position.y() < this.cells.length
+  //@    0 <= position.x() < this.width
+  //@    && 0 <= position.y() < this.cells.length
   //@    );
   //@ spec_pure
   public boolean contains(Vector2 position) {

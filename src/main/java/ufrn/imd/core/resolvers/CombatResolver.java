@@ -43,7 +43,8 @@ public class CombatResolver {
     //@ loop_invariant 0 <= \count;
     //@ loop_invariant \invariant_for(this.collisions);
     //@ loop_invariant \invariant_for(this.collisions.content);
-    //@ loop_invariant Vector2.ZERO.x() == 0 && Vector2.ZERO.y() == 0;
+    //@ loop_invariant Vector2.ZERO.x() == 0;
+    //@ loop_invariant Vector2.ZERO.y() == 0;
     //@ loop_assignable \everything;
     for (Sword sword : swords) {
       if (sword.getOwner() instanceof Player)
@@ -53,7 +54,8 @@ public class CombatResolver {
     //@ loop_invariant 0 <= \count;
     //@ loop_invariant \invariant_for(this.collisions);
     //@ loop_invariant \invariant_for(this.collisions.content);
-    //@ loop_invariant Vector2.ZERO.x() == 0 && Vector2.ZERO.y() == 0;
+    //@ loop_invariant Vector2.ZERO.x() == 0;
+    //@ loop_invariant Vector2.ZERO.y() == 0;
     //@ loop_assignable \everything;
     for (Sword sword : swords) {
       if (!(sword.getOwner() instanceof Player))
@@ -64,7 +66,8 @@ public class CombatResolver {
   //@ private normal_behavior
   //@  ensures \invariant_for(this.collisions);
   //@  ensures \invariant_for(this.collisions.content);
-  //@  ensures Vector2.ZERO.x() == 0 && Vector2.ZERO.y() == 0;
+  //@  ensures Vector2.ZERO.x() == 0;
+  //@  ensures Vector2.ZERO.y() == 0;
   //@  assignable \everything;
   private void resolve(Sword sword) {
     if (sword.isFreePending() || sword.getOwner().isFreePending())
@@ -74,7 +77,8 @@ public class CombatResolver {
     //@ loop_invariant 0 <= \count;
     //@ loop_invariant \invariant_for(this.collisions);
     //@ loop_invariant \invariant_for(this.collisions.content);
-    //@ loop_invariant Vector2.ZERO.x() == 0 && Vector2.ZERO.y() == 0;
+    //@ loop_invariant Vector2.ZERO.x() == 0;
+    //@ loop_invariant Vector2.ZERO.y() == 0;
     //@ loop_invariant \invariant_for(owner);
     //@ loop_assignable \everything;
     for (Vector2 position : sword.getCells()) {

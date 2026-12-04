@@ -145,7 +145,9 @@ public abstract class Fighter extends Body2D {
   //@  assignable \nothing;
   //@ also
   //@  public normal_behavior
-  //@    requires !freeIsPending && health.hp > 1 && !health.hasProtection;
+  //@    requires !freeIsPending;
+  //@    requires health.hp > 1;
+  //@    requires !health.hasProtection;
   //@    old boolean completed = this instanceof ufrn.imd.core.nodes.Player player && player.levelCompleted;
   //@    ensures !completed ==> health.hp == \old(health.hp) - 1 && health.hasProtection;
   //@    ensures completed ==> health.hp == \old(health.hp) || health.hp == \old(health.hp) - 1;
@@ -153,7 +155,9 @@ public abstract class Fighter extends Body2D {
   //@    assignable this.state;
   //@ also
   //@  public normal_behavior
-  //@    requires !freeIsPending && health.hp == 1 && !health.hasProtection;
+  //@    requires !freeIsPending;
+  //@    requires health.hp == 1;
+  //@    requires !health.hasProtection;
   //@    old boolean completed = this instanceof ufrn.imd.core.nodes.Player player && player.levelCompleted;
   //@    ensures !completed ==> freeIsPending;
   //@    assignable this.state;

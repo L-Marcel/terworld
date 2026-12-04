@@ -37,7 +37,8 @@ public class ContactResolver {
   //@  assignable \nothing;
   //@ also
   //@  public normal_behavior
-  //@    requires body instanceof Player && this.canContinue(body);
+  //@    requires body instanceof Player;
+  //@    requires this.canContinue(body);
   //@    ensures \result == this.canContinue(body);
   //@    assignable body.state;
   public boolean resolveAt(Body2D body, Vector2 position) {

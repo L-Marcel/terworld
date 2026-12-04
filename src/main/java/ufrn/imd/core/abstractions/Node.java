@@ -119,7 +119,7 @@ public abstract class Node {
   //@  ensures \fresh(\result);
   //@  ensures \result.values == this.children.values;
   //@  ensures \result.size() == this.children.size();
-  //@  ensures \forall int i; 0 <= i && i < \result.size(); 
+  //@  ensures \forall int i; 0 <= i < \result.size();
   //@    \result.get(i) == this.children.get(i);
   //@ pure helper
   public List<Node> getChildren() {
