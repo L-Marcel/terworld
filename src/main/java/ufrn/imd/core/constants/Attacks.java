@@ -1,5 +1,6 @@
 package ufrn.imd.core.constants;
 
+//@ pure
 public final class Attacks {
   public static final double PLAYER_PREPARATION_SECONDS = 0.0;
   public static final double PLAYER_ACTIVE_SECONDS = 0.1;
@@ -10,6 +11,5 @@ public final class Attacks {
   public static final double INPUT_BUFFER_SECONDS = 0.1;
 
   //@ private normal_behavior
-  //@ pure
   private Attacks() {}
 }

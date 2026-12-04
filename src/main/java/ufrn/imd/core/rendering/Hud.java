@@ -2,11 +2,11 @@ package ufrn.imd.core.rendering;
 
 import ufrn.imd.core.nodes.Player;
 
+//@ pure
 public class Hud {
   //@ public normal_behavior
   //@  ensures columns <= 0 ==> \result.length() == 0;
   //@  ensures columns > 0 ==> \result.length() <= columns;
-  //@ pure
   public String render(Player player, boolean won, int columns) {
     String status = this.getStatus(player, won);
     return status.substring(
@@ -20,7 +20,6 @@ public class Hud {
   }
 
   //@ private normal_behavior
-  //@ pure
   private String getStatus(Player player, boolean won) {
     if (won)
       return "Vitoria! Todas as fases concluidas.";

@@ -39,6 +39,7 @@ public record Vector2(
   //@  requires Integer.MIN_VALUE <= x <= Integer.MAX_VALUE;
   //@  ensures \result.x == x;
   //@  ensures \result.y == this.y;
+  //@ pure
   public Vector2 withX(int x) {
     return new Vector2(x, this.y);
   }
@@ -47,6 +48,7 @@ public record Vector2(
   //@  requires Integer.MIN_VALUE <= y <= Integer.MAX_VALUE;
   //@  ensures \result.x == this.x;
   //@  ensures \result.y == y;
+  //@ pure
   public Vector2 withY(int y) {
     return new Vector2(this.x, y);
   }
@@ -56,6 +58,7 @@ public record Vector2(
   //@  requires Integer.MIN_VALUE <= y <= Integer.MAX_VALUE;
   //@  ensures \result.x == x;
   //@  ensures \result.y == y;
+  //@ pure
   public Vector2 of(int x, int y) {
     return new Vector2(x, y);
   }

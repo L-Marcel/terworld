@@ -37,14 +37,14 @@ public abstract class Node2D extends Node {
 
   //@ public normal_behavior
   //@  ensures \result == this.layer;
-  //@ pure
+  //@ spec_pure
   public int getLayer() {
     return this.layer;
   }
 
   //@ public normal_behavior
   //@  ensures \result == this.position;
-  //@ pure helper
+  //@ spec_pure helper
   public Vector2 getPosition() {
     return this.position;
   }

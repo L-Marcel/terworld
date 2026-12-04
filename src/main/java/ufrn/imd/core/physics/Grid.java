@@ -46,6 +46,7 @@ public class Grid {
   //@ public normal_behavior
   //@  requires cells.length <= Integer.MAX_VALUE - 6;
   //@  requires \forall int i; 0 <= i < cells.length; cells[i].length <= Integer.MAX_VALUE - 6;
+  //@ pure
   public Grid(char[][] cells) {
     this(widthOf(cells), cells);
   }

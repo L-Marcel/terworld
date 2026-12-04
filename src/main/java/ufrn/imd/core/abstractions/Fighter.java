@@ -61,7 +61,7 @@ public abstract class Fighter extends Body2D {
 
   //@ public normal_behavior
   //@  ensures \result == facing;
-  //@ pure
+  //@ spec_pure
   public final Direction getFacing() {
     return this.facing;
   }

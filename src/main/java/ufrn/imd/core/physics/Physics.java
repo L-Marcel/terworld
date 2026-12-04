@@ -117,7 +117,7 @@ public class Physics {
 
   //@ public normal_behavior
   //@  ensures \result == this.collisions;
-  //@ pure
+  //@ spec_pure
   public CollisionMap getCollisionMap() {
     return this.collisions;
   }
