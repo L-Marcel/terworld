@@ -86,9 +86,10 @@ public class Enemy extends Fighter {
   //@  ensures !\result ==> this.facing == \old(this.facing);
   //@  assignable this.facing, this.attackState;
   private boolean attackIfPlayerInRange(CollisionMap collisions) {
-    //@ loop_invariant 0 <= \count;
+    //@ loop_invariant 0 <= \count <= Direction.values().length;
     //@ loop_invariant this.facing == \old(this.facing);
     //@ loop_assignable this.facing, this.attackState;
+    //@ decreases Direction.values().length - \count;
     for (Direction direction : Direction.values()) {
       //@ loop_invariant 1 <= distance <= 3;
       //@ loop_invariant this.facing == \old(this.facing);

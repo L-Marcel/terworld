@@ -92,6 +92,7 @@ public class AttackComponent {
       this.remainingSeconds -= Ticks.STEP_SECONDS;
       //@ loop_invariant -Double.MAX_VALUE <= remainingSeconds <= Double.MAX_VALUE;
       //@ loop_assignable state, remainingSeconds;
+      //@ decreases this.state == AttackState.PREPARING ? 3 : this.state == AttackState.ACTIVE ? 2 : this.state == AttackState.RECOVERING ? 1 : 0;
       while (!this.isIdle() && this.remainingSeconds <= Ticks.TIME_EPSILON) {
         switch (this.state) {
           case PREPARING:

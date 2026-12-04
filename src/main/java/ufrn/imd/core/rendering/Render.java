@@ -64,9 +64,10 @@ public class Render {
     }
 
     visible.sort(Comparators.BY_LAYER);
-    //@ loop_invariant 0 <= \count;
+    //@ loop_invariant 0 <= \count <= visible.values.length;
     //@ loop_invariant \invariant_for(this.map);
     //@ loop_assignable this.map.cells[*][*];
+    //@ decreases visible.values.length - \count;
     for (Node2D node : visible)
       this.map.put(node.getPosition(), node.getShape());
   }
