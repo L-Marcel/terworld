@@ -23,6 +23,9 @@ public abstract class Node {
 
   //@ private invariant children.size() >= 0;
   //@ private invariant \typeof(children) == \type(ArrayList<Node>);
+  //@ public initially !freeIsPending;
+  //@ public initially parent == null;
+  //@ public constraint \old(freeIsPending) ==> freeIsPending;
 
   //@ protected normal_behavior
   //@  ensures freeIsPending == false;

@@ -34,6 +34,8 @@ public class Keyboard {
   private boolean exit;
 
   //@ public invariant -1 <= this.lastDirection <= 1;
+  //@ public initially !this.exit;
+  //@ public constraint \old(this.exit) ==> this.exit;
 
   //@ public normal_behavior
   //@  requires now <= Long.MAX_VALUE - Keys.MOVEMENT_PULSE_NANOS;

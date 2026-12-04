@@ -22,6 +22,9 @@ public class Player extends Fighter {
   //@ maps jump.bufferedSeconds \into jumpState;
   //@ maps jump.coyoteSeconds \into jumpState;
 
+  //@ public initially !levelCompleted;
+  //@ public constraint \old(levelCompleted) ==> levelCompleted;
+
   //@ public normal_behavior
   //@  requires Integer.MIN_VALUE + 6 <= position.x() <= Integer.MAX_VALUE - 6;
   //@  requires Integer.MIN_VALUE + 6 <= position.y() <= Integer.MAX_VALUE - 6;

@@ -28,6 +28,9 @@ public class AttackComponent {
   //@ public invariant Ticks.STEP_SECONDS <= recoverySeconds <= Double.MAX_VALUE;
   //@ public invariant 0.0 <= bufferedSeconds <= Attacks.INPUT_BUFFER_SECONDS;
   //@ public invariant -Double.MAX_VALUE <= remainingSeconds <= Double.MAX_VALUE;
+  //@ public initially state == AttackState.IDLE;
+  //@ public initially remainingSeconds == 0.0;
+  //@ public initially bufferedSeconds == 0.0;
 
   //@ public normal_behavior
   //@  requires 0.0 <= preparationSeconds <= Double.MAX_VALUE;
