@@ -14,10 +14,10 @@ public class JumpComponent {
   //@ public invariant 0.0 <= coyoteSeconds <= Double.MAX_VALUE;
 
   //@ public normal_behavior
-  //@  assignable this.bufferedSeconds, this.coyoteSeconds;
   //@  ensures (requested && grounded) ==> \result;
   //@  ensures this.bufferedSeconds >= 0.0;
   //@  ensures this.coyoteSeconds >= 0.0;
+  //@  assignable this.bufferedSeconds, this.coyoteSeconds;
   public boolean canJump(
     boolean requested,
     boolean grounded

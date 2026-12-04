@@ -46,9 +46,9 @@ public class Player extends Fighter {
   }
 
   //@ public normal_behavior
-  //@  assignable this.levelCompleted;
   //@  ensures !this.isDead() ==> this.levelCompleted == true;
   //@  ensures this.isDead() ==> this.levelCompleted == \old(this.levelCompleted);
+  //@  assignable this.levelCompleted;
   public void completeLevel() {
     if (!this.isDead())
       this.levelCompleted = true;
@@ -57,13 +57,13 @@ public class Player extends Fighter {
   //@ also
   //@  public normal_behavior
   //@    requires this.hasCompletedLevel();
-  //@    assignable \nothing;
   //@    ensures this.levelCompleted == \old(this.levelCompleted);
+  //@    assignable \nothing;
   //@ also
   //@  public normal_behavior
   //@    requires !this.hasCompletedLevel() && (freeIsPending || health.hp <= 0 || health.hp > 1 || health.hasProtection);
-  //@    assignable this.state;
   //@    ensures this.levelCompleted == \old(this.levelCompleted);
+  //@    assignable this.state;
   @Override
   public void takeDamage() {
     if (!this.hasCompletedLevel())

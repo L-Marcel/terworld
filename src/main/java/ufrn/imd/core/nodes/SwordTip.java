@@ -26,8 +26,8 @@ public class SwordTip extends Node2D {
   }
 
   //@ public normal_behavior
-  //@  assignable this.position;
   //@  ensures this.position == position;
+  //@  assignable this.position;
   public void setPosition(Vector2 position) {
     this.position = position;
   }

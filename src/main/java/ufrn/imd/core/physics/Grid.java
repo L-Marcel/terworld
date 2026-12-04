@@ -54,7 +54,6 @@ public class Grid {
   //@ private normal_behavior
   //@  requires 0 <= width <= Integer.MAX_VALUE - 6;
   //@  requires cells.length <= Integer.MAX_VALUE - 6;
-  //@  assignable \nothing;
   //@  ensures this.width == width;
   //@  ensures this.cells.length == cells.length;
   //@  ensures \fresh(this.cells);
@@ -63,6 +62,7 @@ public class Grid {
   //@  ensures \forall int r; 0 <= r < cells.length;
   //@    (\forall int c; 0 <= c < Math.min(width, cells[r].length);
   //@      this.cells[r][c] == cells[r][c]);
+  //@  assignable \nothing;
   private Grid(int width, char[][] cells) {
     this.width = width;
     this.cells = new char[cells.length][width];
