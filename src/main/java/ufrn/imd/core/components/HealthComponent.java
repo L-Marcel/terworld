@@ -20,9 +20,9 @@ public class HealthComponent {
   //@ private invariant 0.0 <= protectionSeconds <= Health.DAMAGE_PROTECTION_SECONDS;
 
   //@ public normal_behavior
-  //@ ensures this.hp == this.maxHp;
-  //@ ensures this.maxHp == Math.max(1, \old(maxHp));
-  //@ ensures !hasProtection;
+  //@  ensures this.hp == this.maxHp;
+  //@  ensures this.maxHp == Math.max(1, \old(maxHp));
+  //@  ensures !hasProtection;
   //@ pure
   public HealthComponent(int maxHp) {
     maxHp = Math.max(1, maxHp);
@@ -31,7 +31,7 @@ public class HealthComponent {
   }
 
   //@ public normal_behavior
-  //@ assignable hasProtection;
+  //@  assignable hasProtection;
   public void beginTick() {
     this.protectionSeconds = Math.max(
       0,
@@ -40,17 +40,18 @@ public class HealthComponent {
   }
 
   //@ public normal_behavior
-  //@ ensures \result == (\old(this.hp) > 0 && !\old(hasProtection));
-  //@ ensures this.hp == (\old(this.hp) - (\result ? 1 : 0));
-  //@ ensures (\result && this.hp > 0) ==> hasProtection;
-  //@ ensures !\result ==> hasProtection == \old(hasProtection);
-  //@ {|
-  //@   requires hp > 0 && !hasProtection;
-  //@   assignable hasProtection, hp;
-  //@   also
-  //@   requires hp == 0 || hasProtection;
-  //@   assignable \nothing;
-  //@ |}
+  //@  requires hp > 0 && !hasProtection;
+  //@  ensures \result;
+  //@  ensures this.hp == \old(this.hp) - 1;
+  //@  ensures (this.hp > 0) ==> hasProtection;
+  //@  assignable hasProtection, hp;
+  //@ also
+  //@  public normal_behavior
+  //@    requires hp == 0 || hasProtection;
+  //@    ensures !\result;
+  //@    ensures this.hp == \old(this.hp);
+  //@    ensures hasProtection == \old(hasProtection);
+  //@    assignable \nothing;
   public boolean takeDamage() {
     if (this.isDead() || this.isProtected())
       return false;
@@ -62,28 +63,28 @@ public class HealthComponent {
   }
 
   //@ public normal_behavior
-  //@ ensures \result == this.hp;
+  //@  ensures \result == this.hp;
   //@ spec_pure
   public int getHp() {
     return this.hp;
   }
 
   //@ public normal_behavior
-  //@ ensures \result == this.maxHp;
+  //@  ensures \result == this.maxHp;
   //@ spec_pure
   public int getMaxHp() {
     return this.maxHp;
   }
 
   //@ public normal_behavior
-  //@ ensures \result == (this.hp == 0);
+  //@  ensures \result == (this.hp == 0);
   //@ spec_pure
   public boolean isDead() {
     return this.hp == 0;
   }
 
   //@ public normal_behavior
-  //@ ensures \result == hasProtection;
+  //@  ensures \result == hasProtection;
   //@ spec_pure
   public boolean isProtected() {
     return this.protectionSeconds > Ticks.TIME_EPSILON;

@@ -10,24 +10,24 @@ public abstract class Node2D extends Node {
   protected Vector2 position; //@ in processState;
 
   //@ protected normal_behavior
-  //@ ensures this.position == position;
-  //@ ensures this.layer == 0;
-  //@ ensures !freeIsPending;
-  //@ ensures children.size() == 0;
-  //@ ensures \fresh(children);
-  //@ ensures parent == null;
+  //@  ensures this.position == position;
+  //@  ensures this.layer == 0;
+  //@  ensures !freeIsPending;
+  //@  ensures children.size() == 0;
+  //@  ensures \fresh(children);
+  //@  ensures parent == null;
   //@ pure
   protected Node2D(Vector2 position) {
     this(position, 0);
   }
 
   //@ protected normal_behavior
-  //@ ensures this.position == position;
-  //@ ensures this.layer == layer;
-  //@ ensures !freeIsPending;
-  //@ ensures children.size() == 0;
-  //@ ensures \fresh(children);
-  //@ ensures parent == null;
+  //@  ensures this.position == position;
+  //@  ensures this.layer == layer;
+  //@  ensures !freeIsPending;
+  //@  ensures children.size() == 0;
+  //@  ensures \fresh(children);
+  //@  ensures parent == null;
   //@ pure
   protected Node2D(Vector2 position, int layer) {
     super();
@@ -36,14 +36,14 @@ public abstract class Node2D extends Node {
   }
 
   //@ public normal_behavior
-  //@ ensures \result == this.layer;
+  //@  ensures \result == this.layer;
   //@ pure
   public int getLayer() {
     return this.layer;
   }
 
   //@ public normal_behavior
-  //@ ensures \result == this.position;
+  //@  ensures \result == this.position;
   //@ pure helper
   public Vector2 getPosition() {
     return this.position;

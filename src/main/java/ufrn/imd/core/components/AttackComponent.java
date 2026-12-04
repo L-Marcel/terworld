@@ -30,18 +30,18 @@ public class AttackComponent {
   //@ public invariant -Double.MAX_VALUE <= remainingSeconds <= Double.MAX_VALUE;
 
   //@ public normal_behavior
-  //@ requires 0.0 <= preparationSeconds <= Double.MAX_VALUE;
-  //@ requires 0.0 <= activeSeconds <= Double.MAX_VALUE;
-  //@ requires 0.0 <= recoverySeconds <= Double.MAX_VALUE;
-  //@ ensures this.preparationSeconds >= 0;
-  //@ ensures this.preparationSeconds >= preparationSeconds;
-  //@ ensures this.activeSeconds >= Ticks.STEP_SECONDS;
-  //@ ensures this.activeSeconds >= activeSeconds;
-  //@ ensures this.recoverySeconds >= Ticks.STEP_SECONDS;
-  //@ ensures this.recoverySeconds >= recoverySeconds;
-  //@ ensures this.remainingSeconds == 0;
-  //@ ensures this.bufferedSeconds == 0;
-  //@ ensures this.state == AttackState.IDLE;
+  //@  requires 0.0 <= preparationSeconds <= Double.MAX_VALUE;
+  //@  requires 0.0 <= activeSeconds <= Double.MAX_VALUE;
+  //@  requires 0.0 <= recoverySeconds <= Double.MAX_VALUE;
+  //@  ensures this.preparationSeconds >= 0;
+  //@  ensures this.preparationSeconds >= preparationSeconds;
+  //@  ensures this.activeSeconds >= Ticks.STEP_SECONDS;
+  //@  ensures this.activeSeconds >= activeSeconds;
+  //@  ensures this.recoverySeconds >= Ticks.STEP_SECONDS;
+  //@  ensures this.recoverySeconds >= recoverySeconds;
+  //@  ensures this.remainingSeconds == 0;
+  //@  ensures this.bufferedSeconds == 0;
+  //@  ensures this.state == AttackState.IDLE;
   //@ pure
   public AttackComponent(
     double preparationSeconds,
@@ -57,11 +57,11 @@ public class AttackComponent {
   }
 
   //@ public normal_behavior
-  //@ ensures \result == (\old(this.state) == AttackState.IDLE);
-  //@ ensures (!\result) ==> (this.bufferedSeconds == Attacks.INPUT_BUFFER_SECONDS);
-  //@ ensures this.state != AttackState.IDLE;
-  //@ ensures (!\result) ==> this.state == \old(this.state);
-  //@ assignable this.bufferedSeconds, this.state, this.remainingSeconds;
+  //@  ensures \result == (\old(this.state) == AttackState.IDLE);
+  //@  ensures (!\result) ==> (this.bufferedSeconds == Attacks.INPUT_BUFFER_SECONDS);
+  //@  ensures this.state != AttackState.IDLE;
+  //@  ensures (!\result) ==> this.state == \old(this.state);
+  //@  assignable this.bufferedSeconds, this.state, this.remainingSeconds;
   public boolean request() {
     if (this.isIdle()) {
       this.start();
@@ -73,12 +73,12 @@ public class AttackComponent {
   }
 
   //@ private normal_behavior
-  //@ ensures this.bufferedSeconds == 0.0;
-  //@ ensures (this.preparationSeconds > 0) ==> this.state == AttackState.PREPARING;
-  //@ ensures (this.preparationSeconds == 0) ==> this.state == AttackState.ACTIVE;
-  //@ ensures (this.preparationSeconds > 0) ==> this.remainingSeconds == this.preparationSeconds;
-  //@ ensures (this.preparationSeconds == 0) ==> this.remainingSeconds == this.activeSeconds;
-  //@ assignable this.bufferedSeconds, this.state, this.remainingSeconds;
+  //@  ensures this.bufferedSeconds == 0.0;
+  //@  ensures (this.preparationSeconds > 0) ==> this.state == AttackState.PREPARING;
+  //@  ensures (this.preparationSeconds == 0) ==> this.state == AttackState.ACTIVE;
+  //@  ensures (this.preparationSeconds > 0) ==> this.remainingSeconds == this.preparationSeconds;
+  //@  ensures (this.preparationSeconds == 0) ==> this.remainingSeconds == this.activeSeconds;
+  //@  assignable this.bufferedSeconds, this.state, this.remainingSeconds;
   private void start() {
     this.bufferedSeconds = 0.0;
     this.state = this.preparationSeconds > 0 ? AttackState.PREPARING : AttackState.ACTIVE;
@@ -86,7 +86,7 @@ public class AttackComponent {
   }
 
   //@ public normal_behavior
-  //@ assignable bufferedSeconds, state, remainingSeconds;
+  //@  assignable bufferedSeconds, state, remainingSeconds;
   public void beginTick() {
     if (!this.isIdle()) {
       this.remainingSeconds -= Ticks.STEP_SECONDS;
@@ -118,21 +118,21 @@ public class AttackComponent {
   }
 
   //@ public normal_behavior
-  //@ ensures \result == (this.state == AttackState.IDLE);
+  //@  ensures \result == (this.state == AttackState.IDLE);
   //@ spec_pure helper
   public boolean isIdle() {
     return this.state == AttackState.IDLE;
   }
 
   //@ public normal_behavior
-  //@ ensures \result == (this.state == AttackState.PREPARING);
+  //@  ensures \result == (this.state == AttackState.PREPARING);
   //@ spec_pure helper
   public boolean isPreparing() {
     return this.state == AttackState.PREPARING;
   }
 
   //@ public normal_behavior
-  //@ ensures \result == (this.state == AttackState.ACTIVE);
+  //@  ensures \result == (this.state == AttackState.ACTIVE);
   //@ spec_pure helper
   public boolean isAttacking() {
     return this.state == AttackState.ACTIVE;

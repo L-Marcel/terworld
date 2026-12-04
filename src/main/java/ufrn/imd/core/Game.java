@@ -26,15 +26,15 @@ public class Game {
   //@ public invariant 0 <= this.levels.values.length <= Integer.MAX_VALUE;
   //@ public invariant this.levels.isEmpty() <==> this.levels.values.length == 0;
   //@ public invariant \forall int i; 0 <= i < this.levels.values.length;
-  //@   this.levels.values[i] != null
-  //@   && this.levels.values[i] instanceof Level
-  //@   && ((Level) this.levels.values[i]).canCopy();
+  //@  this.levels.values[i] != null
+  //@  && this.levels.values[i] instanceof Level
+  //@  && ((Level) this.levels.values[i]).canCopy();
   //@ public invariant 0.0 <= this.transitionSeconds;
 
   //@ public normal_behavior
-  //@ ensures !this.won;
-  //@ ensures this.levels.isEmpty();
-  //@ ensures this.transitionSeconds == 0.0;
+  //@  ensures !this.won;
+  //@  ensures this.levels.isEmpty();
+  //@  ensures this.transitionSeconds == 0.0;
   //@ pure
   public Game() {
     this.initialLevel = Level.empty();
@@ -43,17 +43,16 @@ public class Game {
   }
 
   //@ public normal_behavior
-  //@ {|
-  //@   requires this.levels.isEmpty();
-  //@   ensures this.won;
-  //@   assignable this.won;
-  //@   also
-  //@   requires !this.levels.isEmpty();
-  //@   ensures this.levels.size() == \old(this.levels.size()) - 1;
-  //@   ensures this.transitionSeconds == 0.0;
-  //@   ensures \fresh(this.world);
-  //@   assignable this.levels.values, this.initialLevel, this.world, this.transitionSeconds;
-  //@ |}
+  //@  requires this.levels.isEmpty();
+  //@  ensures this.won;
+  //@  assignable this.won;
+  //@ also
+  //@  public normal_behavior
+  //@    requires !this.levels.isEmpty();
+  //@    ensures this.levels.size() == \old(this.levels.size()) - 1;
+  //@    ensures this.transitionSeconds == 0.0;
+  //@    ensures \fresh(this.world);
+  //@    assignable this.levels.values, this.initialLevel, this.world, this.transitionSeconds;
   public void nextLevel() {
     if (this.levels.isEmpty()) {
       this.won = true;
@@ -86,45 +85,45 @@ public class Game {
   }
 
   //@ private normal_behavior
-  //@ ensures \fresh(this.world);
-  //@ ensures this.transitionSeconds == 0.0;
-  //@ assignable this.world, this.transitionSeconds;
+  //@  ensures \fresh(this.world);
+  //@  ensures this.transitionSeconds == 0.0;
+  //@  assignable this.world, this.transitionSeconds;
   private void restartLevel() {
     this.world = new World(this.initialLevel);
     this.transitionSeconds = 0;
   }
 
   //@ public normal_behavior
-  //@ requires 0 <= this.world.render.level.player().position.x() <= Integer.MAX_VALUE;
-  //@ requires 0 <= this.world.render.level.player().position.y() <= Integer.MAX_VALUE;
-  //@ ensures (columns <= 0 || rows <= 0) ==> (
-  //@   \result.columns() == 0 && \result.rows() == 0 && \result.content().size() == 0
-  //@ );
-  //@ ensures (columns > 0 && rows > 0) ==> (
-  //@   \result.columns() == columns && \result.rows() == rows
-  //@ );
+  //@  requires 0 <= this.world.render.level.player().position.x() <= Integer.MAX_VALUE;
+  //@  requires 0 <= this.world.render.level.player().position.y() <= Integer.MAX_VALUE;
+  //@  ensures (columns <= 0 || rows <= 0) ==> (
+  //@    \result.columns() == 0 && \result.rows() == 0 && \result.content().size() == 0
+  //@    );
+  //@  ensures (columns > 0 && rows > 0) ==> (
+  //@    \result.columns() == columns && \result.rows() == rows
+  //@    );
   //@ pure
   public Window getWindow(int columns, int rows) {
     return this.world.getWindow(columns, rows, this.won);
   }
 
   //@ public normal_behavior
-  //@ ensures \result == this.won;
+  //@  ensures \result == this.won;
   //@ spec_pure
   public boolean isWon() {
     return this.won;
   }
 
   //@ public normal_behavior
-  //@ requires 0 <= levels.values.length <= Integer.MAX_VALUE;
-  //@ requires levels.isEmpty() <==> levels.values.length == 0;
-  //@ requires \forall int i; 0 <= i < levels.values.length;
-  //@   levels.values[i] != null
-  //@   && levels.values[i] instanceof Level
-  //@   && ((Level) levels.values[i]).canCopy();
-  //@ ensures this.levels == levels;
-  //@ ensures !this.won;
-  //@ assignable this.levels, this.won;
+  //@  requires 0 <= levels.values.length <= Integer.MAX_VALUE;
+  //@  requires levels.isEmpty() <==> levels.values.length == 0;
+  //@  requires \forall int i; 0 <= i < levels.values.length;
+  //@    levels.values[i] != null
+  //@    && levels.values[i] instanceof Level
+  //@    && ((Level) levels.values[i]).canCopy();
+  //@  ensures this.levels == levels;
+  //@  ensures !this.won;
+  //@  assignable this.levels, this.won;
   public void setLevels(Queue<Level> levels) {
     this.levels = levels;
     this.won = false;

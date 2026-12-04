@@ -15,9 +15,9 @@ import ufrn.imd.core.physics.Vector2;
 
 public class Enemy extends Fighter {
   //@ public normal_behavior
-  //@ requires Integer.MIN_VALUE + 6 <= position.x() <= Integer.MAX_VALUE - 6;
-  //@ requires Integer.MIN_VALUE + 6 <= position.y() <= Integer.MAX_VALUE - 6;
-  //@ ensures this.position == position;
+  //@  requires Integer.MIN_VALUE + 6 <= position.x() <= Integer.MAX_VALUE - 6;
+  //@  requires Integer.MIN_VALUE + 6 <= position.y() <= Integer.MAX_VALUE - 6;
+  //@  ensures this.position == position;
   //@ pure
   public Enemy(Vector2 position) {
     super(
@@ -32,12 +32,12 @@ public class Enemy extends Fighter {
   }
 
   //@ also
-  //@ public normal_behavior
-  //@ ensures \old(this.position.x()) - 1 <= this.position.x() <= \old(this.position.x()) + 1;
-  //@ ensures \old(this.position.y()) - 1 <= this.position.y() <= \old(this.position.y()) + 1;
-  //@ ensures (!this.freeIsPending && this.position.y() == \old(this.position.y())) ==>
-  //@   this.movement.verticalSpeed == 0.0;
-  //@ assignable this.processState;
+  //@  public normal_behavior
+  //@    ensures \old(this.position.x()) - 1 <= this.position.x() <= \old(this.position.x()) + 1;
+  //@    ensures \old(this.position.y()) - 1 <= this.position.y() <= \old(this.position.y()) + 1;
+  //@    ensures (!this.freeIsPending && this.position.y() == \old(this.position.y())) ==>
+  //@      this.movement.verticalSpeed == 0.0;
+  //@    assignable this.processState;
   @Override
   public void process(Controls controls, Physics physics) {
     if (!this.canAttack()) {
@@ -56,13 +56,13 @@ public class Enemy extends Fighter {
   }
 
   //@ private normal_behavior
-  //@ requires Integer.MIN_VALUE + 1 <= this.position.x() <= Integer.MAX_VALUE - 1;
-  //@ requires !this.freeIsPending ==> Integer.MIN_VALUE <= this.position.y() + 1 <= Integer.MAX_VALUE;
-  //@ ensures attacking ==>
-  //@   this.movement.horizontalSpeed == 0.0 && this.facing == \old(this.facing);
-  //@ ensures this.freeIsPending ==>
-  //@   this.movement.horizontalSpeed == 0.0 && this.facing == \old(this.facing);
-  //@ assignable this.facing, this.horizontalMovement;
+  //@  requires Integer.MIN_VALUE + 1 <= this.position.x() <= Integer.MAX_VALUE - 1;
+  //@  requires !this.freeIsPending ==> Integer.MIN_VALUE <= this.position.y() + 1 <= Integer.MAX_VALUE;
+  //@  ensures attacking ==>
+  //@    this.movement.horizontalSpeed == 0.0 && this.facing == \old(this.facing);
+  //@  ensures this.freeIsPending ==>
+  //@    this.movement.horizontalSpeed == 0.0 && this.facing == \old(this.facing);
+  //@  assignable this.facing, this.horizontalMovement;
   private void patrol(Physics physics, boolean attacking) {
     double speed = 0;
     if (!attacking && physics.isGrounded(this)) {
@@ -81,11 +81,11 @@ public class Enemy extends Fighter {
   }
 
   //@ private normal_behavior
-  //@ requires Integer.MIN_VALUE + 2 <= this.position.x() <= Integer.MAX_VALUE - 2;
-  //@ requires Integer.MIN_VALUE <= this.position.y() <= Integer.MAX_VALUE;
-  //@ ensures \result ==> !this.canAttack();
-  //@ ensures !\result ==> this.facing == \old(this.facing);
-  //@ assignable this.facing, this.attackState;
+  //@  requires Integer.MIN_VALUE + 2 <= this.position.x() <= Integer.MAX_VALUE - 2;
+  //@  requires Integer.MIN_VALUE <= this.position.y() <= Integer.MAX_VALUE;
+  //@  ensures \result ==> !this.canAttack();
+  //@  ensures !\result ==> this.facing == \old(this.facing);
+  //@  assignable this.facing, this.attackState;
   private boolean attackIfPlayerInRange(CollisionMap collisions) {
     //@ loop_invariant 0 <= \count;
     //@ loop_invariant this.facing == \old(this.facing);
@@ -114,9 +114,9 @@ public class Enemy extends Fighter {
   }
 
   //@ also
-  //@ public normal_behavior
-  //@ ensures this.isPreparing() ==> \result == 'e';
-  //@ ensures !this.isPreparing() ==> \result == 'E';
+  //@  public normal_behavior
+  //@    ensures this.isPreparing() ==> \result == 'e';
+  //@    ensures !this.isPreparing() ==> \result == 'E';
   //@ spec_pure
   @Override
   public char getShape() {

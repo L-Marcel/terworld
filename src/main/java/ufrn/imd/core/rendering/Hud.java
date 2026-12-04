@@ -4,8 +4,8 @@ import ufrn.imd.core.nodes.Player;
 
 public class Hud {
   //@ public normal_behavior
-  //@ ensures columns <= 0 ==> \result.length() == 0;
-  //@ ensures columns > 0 ==> \result.length() <= columns;
+  //@  ensures columns <= 0 ==> \result.length() == 0;
+  //@  ensures columns > 0 ==> \result.length() <= columns;
   //@ pure
   public String render(Player player, boolean won, int columns) {
     String status = this.getStatus(player, won);

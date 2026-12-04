@@ -9,16 +9,16 @@ public class SwordTip extends Node2D {
   private final Sword sword;
 
   //@ public normal_behavior
-  //@ requires \invariant_for(sword.owner);
-  //@ requires Integer.MIN_VALUE <= sword.position.x() + sword.owner.facing.step() <= Integer.MAX_VALUE;
-  //@ ensures this.sword == sword;
-  //@ ensures position.x() == sword.position.x() + sword.owner.facing.step();
-  //@ ensures position.y() == sword.position.y();
-  //@ ensures layer == 0;
-  //@ ensures \invariant_for(this);
-  //@ ensures !freeIsPending;
-  //@ ensures children.size() == 0;
-  //@ ensures parent == null;
+  //@  requires \invariant_for(sword.owner);
+  //@  requires Integer.MIN_VALUE <= sword.position.x() + sword.owner.facing.step() <= Integer.MAX_VALUE;
+  //@  ensures this.sword == sword;
+  //@  ensures position.x() == sword.position.x() + sword.owner.facing.step();
+  //@  ensures position.y() == sword.position.y();
+  //@  ensures layer == 0;
+  //@  ensures \invariant_for(this);
+  //@  ensures !freeIsPending;
+  //@  ensures children.size() == 0;
+  //@  ensures parent == null;
   //@ pure
   public SwordTip(Sword sword) {
     super(sword.getPosition().sum(sword.getFacing().step(), 0));
@@ -26,15 +26,15 @@ public class SwordTip extends Node2D {
   }
 
   //@ public normal_behavior
-  //@ assignable this.position;
-  //@ ensures this.position == position;
+  //@  assignable this.position;
+  //@  ensures this.position == position;
   public void setPosition(Vector2 position) {
     this.position = position;
   }
 
   //@ also
-  //@ public normal_behavior
-  //@ ensures \result == (sword.owner.facing == Direction.LEFT ? '<' : '>');
+  //@  public normal_behavior
+  //@    ensures \result == (sword.owner.facing == Direction.LEFT ? '<' : '>');
   //@ spec_pure
   @Override
   public char getShape() {

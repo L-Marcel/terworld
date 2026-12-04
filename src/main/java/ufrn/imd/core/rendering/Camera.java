@@ -8,24 +8,24 @@ import ufrn.imd.core.physics.Vector2;
 
 public class Camera {
   //@ public normal_behavior
-  //@ requires 0 <= columns <= Integer.MAX_VALUE;
-  //@ requires 0 <= rows <= Integer.MAX_VALUE;
-  //@ requires 0 <= target.x() <= Integer.MAX_VALUE;
-  //@ requires 0 <= target.y() <= Integer.MAX_VALUE;
-  //@ requires 0 <= map.width <= Integer.MAX_VALUE;
-  //@ requires 0 <= map.cells.length <= Integer.MAX_VALUE;
-  //@ requires (columns > 0) ==> (Integer.MIN_VALUE + columns <= target.x());
-  //@ requires (rows > 0) ==> (Integer.MIN_VALUE + rows <= target.y());
-  //@ ensures (columns == 0 || rows == 0) ==> (\result.size() == 0);
-  //@ ensures (columns > 0 && rows > 0) ==> (\result.size() == rows);
-  //@ ensures \forall int i; 0 <= i < \result.size();
-  //@     \result.get(i) instanceof String;
-  //@ ensures \forall int i; 0 <= i < \result.size();
-  //@     \typeof(\result.get(i)) <:= \type(String);
-  //@ ensures \forall int i; 0 <= i < \result.size();
-  //@     0 <= \result.get(i).length() <= Math.min(columns, map.width);
-  //@ ensures \fresh(\result);
-  //@ assignable \nothing;
+  //@  requires 0 <= columns <= Integer.MAX_VALUE;
+  //@  requires 0 <= rows <= Integer.MAX_VALUE;
+  //@  requires 0 <= target.x() <= Integer.MAX_VALUE;
+  //@  requires 0 <= target.y() <= Integer.MAX_VALUE;
+  //@  requires 0 <= map.width <= Integer.MAX_VALUE;
+  //@  requires 0 <= map.cells.length <= Integer.MAX_VALUE;
+  //@  requires (columns > 0) ==> (Integer.MIN_VALUE + columns <= target.x());
+  //@  requires (rows > 0) ==> (Integer.MIN_VALUE + rows <= target.y());
+  //@  ensures (columns == 0 || rows == 0) ==> (\result.size() == 0);
+  //@  ensures (columns > 0 && rows > 0) ==> (\result.size() == rows);
+  //@  ensures \forall int i; 0 <= i < \result.size();
+  //@      \result.get(i) instanceof String;
+  //@  ensures \forall int i; 0 <= i < \result.size();
+  //@      \typeof(\result.get(i)) <:= \type(String);
+  //@  ensures \forall int i; 0 <= i < \result.size();
+  //@      0 <= \result.get(i).length() <= Math.min(columns, map.width);
+  //@  ensures \fresh(\result);
+  //@  assignable \nothing;
   public List<String> capture(
     Grid map,
     Vector2 target,
@@ -48,14 +48,14 @@ public class Camera {
 
     //@ loop_invariant 0 <= row <= rows - height;
     //@ loop_invariant \forall int i; 0 <= i < row;
-    //@   lines[i] instanceof String;
+    //@  lines[i] instanceof String;
     //@ loop_invariant \forall int i; 0 <= i < row;
-    //@   \typeof(lines[i]) <:= \type(String);
+    //@  \typeof(lines[i]) <:= \type(String);
     //@ loop_invariant \forall int i; 0 <= i < row;
-    //@   lines[i].chars.length == width;
+    //@  lines[i].chars.length == width;
     //@ loop_invariant \forall int i; 0 <= i < row;
-    //@   (\forall int j; 0 <= j < width; 
-    //@     lines[i].chars[j] == ' ');
+    //@  (\forall int j; 0 <= j < width; 
+    //@    lines[i].chars[j] == ' ');
     //@ loop_assignable row, lines[*];
     //@ decreases (rows - height) - row;
     for (int row = 0; row < rows - height; row++)
@@ -63,16 +63,16 @@ public class Camera {
 
     //@ loop_invariant top <= row <= top + height;
     //@ loop_invariant \forall int i; 0 <= i < rows - height + (row - top);
-    //@   lines[i] instanceof String;
+    //@  lines[i] instanceof String;
     //@ loop_invariant \forall int i; 0 <= i < rows - height + (row - top);
-    //@   \typeof(lines[i]) <:= \type(String);
+    //@  \typeof(lines[i]) <:= \type(String);
     //@ loop_invariant \forall int i; 0 <= i < rows - height;
-    //@   lines[i].chars.length == width;
+    //@  lines[i].chars.length == width;
     //@ loop_invariant \forall int i; 0 <= i < rows - height;
-    //@   (\forall int j; 0 <= j < width; 
-    //@     lines[i].chars[j] == ' ');
+    //@  (\forall int j; 0 <= j < width; 
+    //@    lines[i].chars[j] == ' ');
     //@ loop_invariant \forall int i; rows - height <= i < (rows - height) + (row - top);
-    //@   0 <= lines[i].chars.length <= width;
+    //@  0 <= lines[i].chars.length <= width;
     //@ loop_assignable row, lines[*];
     //@ decreases (top + height) - row;
     for (int row = top; row < top + height; row++)
@@ -82,10 +82,10 @@ public class Camera {
   }
 
   //@ private normal_behavior
-  //@ requires 0 <= width <= Integer.MAX_VALUE;
-  //@ ensures \result.chars.length == width;
-  //@ ensures \forall int i; 0 <= i < width; \result.chars[i] == ' ';
-  //@ ensures \fresh(\result);
+  //@  requires 0 <= width <= Integer.MAX_VALUE;
+  //@  ensures \result.chars.length == width;
+  //@  ensures \forall int i; 0 <= i < width; \result.chars[i] == ' ';
+  //@  ensures \fresh(\result);
   //@ spec_pure
   private static String spaces(int width) {
     char[] buffer = new char[width];

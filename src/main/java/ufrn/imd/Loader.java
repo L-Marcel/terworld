@@ -112,9 +112,9 @@ public class Loader {
   }
 
   //@ public normal_behavior
-  //@ ensures \fresh(\result);
-  //@ ensures \forall \bigint i; 0 <= i < \result.values.length;
-  //@   \result.values[i] != null && \result.values[i] instanceof Block;
+  //@  ensures \fresh(\result);
+  //@  ensures \forall \bigint i; 0 <= i < \result.values.length;
+  //@    \result.values[i] != null && \result.values[i] instanceof Block;
   //@ pure
   public List<Block> loadBlocks(Grid content) {
     List<Block> blocks = new ArrayList<>();
@@ -122,14 +122,14 @@ public class Loader {
     //@ loop_invariant 0 <= row <= content.cells.length;
     //@ loop_invariant \fresh(blocks);
     //@ loop_invariant \forall \bigint i; 0 <= i < blocks.values.length;
-    //@   blocks.values[i] != null && blocks.values[i] instanceof Block;
+    //@  blocks.values[i] != null && blocks.values[i] instanceof Block;
     //@ loop_assignable row, blocks.values;
     //@ decreases content.cells.length - row;
     for (int row = 0; row < content.getHeight(); row++) {
       //@ loop_invariant 0 <= column <= content.width;
       //@ loop_invariant \fresh(blocks);
       //@ loop_invariant \forall \bigint i; 0 <= i < blocks.values.length;
-      //@   blocks.values[i] != null && blocks.values[i] instanceof Block;
+      //@  blocks.values[i] != null && blocks.values[i] instanceof Block;
       //@ loop_assignable column, blocks.values;
       //@ decreases content.width - column;
       for (int column = 0; column < content.getWidth(); column++) {

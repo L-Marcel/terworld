@@ -20,8 +20,8 @@ public class CollisionMap {
   //@ public invariant \invariant_for(this.content);
 
   //@ public normal_behavior
-  //@ ensures this.content == level.content();
-  //@ ensures this.scene == scene;
+  //@  ensures this.content == level.content();
+  //@  ensures this.scene == scene;
   //@ pure
   public CollisionMap(Level level, Scene scene) {
     this.content = level.content();
@@ -29,7 +29,7 @@ public class CollisionMap {
   }
 
   //@ public normal_behavior
-  //@ ensures \result == (!this.content.contains(position) || this.content.get(position) == '#');
+  //@  ensures \result == (!this.content.contains(position) || this.content.get(position) == '#');
   //@ spec_pure
   public boolean isSolid(Vector2 position) {
     return !this.content.contains(position) ||
@@ -37,8 +37,8 @@ public class CollisionMap {
   }
 
   //@ public normal_behavior
-  //@ ensures this.isSolid(position) ==> \result;
-  //@ ensures this.scene.roots.values.length == 0 ==> \result == this.isSolid(position);
+  //@  ensures this.isSolid(position) ==> \result;
+  //@  ensures this.scene.roots.values.length == 0 ==> \result == this.isSolid(position);
   //@ pure
   public boolean isBlocked(Vector2 position, /*@ nullable */ Body2D ignored) {
     return this.isSolid(position) ||
@@ -46,7 +46,7 @@ public class CollisionMap {
   }
 
   //@ public normal_behavior
-  //@ ensures this.scene.roots.values.length == 0 ==> !\result;
+  //@  ensures this.scene.roots.values.length == 0 ==> !\result;
   //@ pure
   public boolean isDangerous(Vector2 position) {
     //@ loop_invariant 0 <= \count;
@@ -60,14 +60,14 @@ public class CollisionMap {
   }
 
   //@ public normal_behavior
-  //@ ensures this.scene.roots.values.length == 0 ==> !\result.isPresent();
-  //@ ensures \result.isPresent() ==> \result.value != ignored;
-  //@ ensures \result.isPresent() ==> \result.value instanceof Body2D;
-  //@ ensures \result.isPresent() ==> !((Body2D) \result.value).freeIsPending;
-  //@ ensures \result.isPresent() ==> \invariant_for(((Body2D) \result.value).position);
-  //@ ensures \result.isPresent() ==> ((Body2D) \result.value).position.equals(position);
-  //@ ensures \result.isPresent() && \result.value instanceof ufrn.imd.core.abstractions.Fighter ==>
-  //@   ((ufrn.imd.core.abstractions.Fighter) \result.value).health != null;
+  //@  ensures this.scene.roots.values.length == 0 ==> !\result.isPresent();
+  //@  ensures \result.isPresent() ==> \result.value != ignored;
+  //@  ensures \result.isPresent() ==> \result.value instanceof Body2D;
+  //@  ensures \result.isPresent() ==> !((Body2D) \result.value).freeIsPending;
+  //@  ensures \result.isPresent() ==> \invariant_for(((Body2D) \result.value).position);
+  //@  ensures \result.isPresent() ==> ((Body2D) \result.value).position.equals(position);
+  //@  ensures \result.isPresent() && \result.value instanceof ufrn.imd.core.abstractions.Fighter ==>
+  //@    ((ufrn.imd.core.abstractions.Fighter) \result.value).health != null;
   //@ pure
   public Optional<Body2D> getBodyAt(Vector2 position, /*@ nullable */ Body2D ignored) {
     //@ loop_invariant 0 <= \count;
@@ -82,12 +82,12 @@ public class CollisionMap {
   }
 
   //@ public normal_behavior
-  //@ ensures this.scene.roots.values.length == 0 ==> \result.values.length == 0;
-  //@ ensures \forall \bigint i; 0 <= i < \result.values.length;
-  //@   \result.values[i] != null && \result.values[i] instanceof Node2D
-  //@   && !((Node2D) \result.values[i]).freeIsPending
-  //@   && \invariant_for(((Node2D) \result.values[i]).position)
-  //@   && ((Node2D) \result.values[i]).position.equals(position);
+  //@  ensures this.scene.roots.values.length == 0 ==> \result.values.length == 0;
+  //@  ensures \forall \bigint i; 0 <= i < \result.values.length;
+  //@    \result.values[i] != null && \result.values[i] instanceof Node2D
+  //@    && !((Node2D) \result.values[i]).freeIsPending
+  //@    && \invariant_for(((Node2D) \result.values[i]).position)
+  //@    && ((Node2D) \result.values[i]).position.equals(position);
   //@ spec_pure
   public List<Node2D> getNodesAt(Vector2 position) {
     List<Node2D> nodes = new ArrayList<>();
@@ -97,10 +97,10 @@ public class CollisionMap {
     //@ loop_invariant (Object) nodes != this.scene.roots;
     //@ loop_invariant \count == 0 ==> nodes.values.length == 0;
     //@ loop_invariant \forall \bigint i; 0 <= i < nodes.values.length;
-    //@   nodes.values[i] != null && nodes.values[i] instanceof Node2D
-    //@   && !((Node2D) nodes.values[i]).freeIsPending
-    //@   && \invariant_for(((Node2D) nodes.values[i]).position)
-    //@   && ((Node2D) nodes.values[i]).position.equals(position);
+    //@  nodes.values[i] != null && nodes.values[i] instanceof Node2D
+    //@  && !((Node2D) nodes.values[i]).freeIsPending
+    //@  && \invariant_for(((Node2D) nodes.values[i]).position)
+    //@  && ((Node2D) nodes.values[i]).position.equals(position);
     //@ loop_assignable nodes.values;
     for (Node node : this.scene.getNodes()) {
       if (node instanceof Node2D node2d

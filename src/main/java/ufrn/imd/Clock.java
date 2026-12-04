@@ -13,9 +13,9 @@ public class Clock {
   //@ public invariant this.intervalNanos >= 1;
 
   //@ public normal_behavior
-  //@ requires !Double.isNaN(ticksPerSecond);
-  //@ ensures this.intervalNanos >= 1;
-  //@ assignable System.nanoTime;
+  //@  requires !Double.isNaN(ticksPerSecond);
+  //@  ensures this.intervalNanos >= 1;
+  //@  assignable System.nanoTime;
   //@ code_java_math
   public Clock(double ticksPerSecond) {
     this.intervalNanos = Math.max(
@@ -30,8 +30,8 @@ public class Clock {
   }
 
   //@ public normal_behavior
-  //@ ensures !\result ==> this.nextTick == \old(this.nextTick);
-  //@ assignable this.nextTick, System.nanoTime;
+  //@  ensures !\result ==> this.nextTick == \old(this.nextTick);
+  //@  assignable this.nextTick, System.nanoTime;
   //@ code_java_math
   public boolean isTick() {
     long now = System.nanoTime();

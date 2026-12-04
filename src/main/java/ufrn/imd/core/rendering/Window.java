@@ -12,13 +12,13 @@ public record Window(
   //@ public invariant content != null;
 
   //@ public normal_behavior
-  //@ requires 0 <= columns <= Integer.MAX_VALUE;
-  //@ requires 0 <= rows <= Integer.MAX_VALUE;
-  //@ requires content != null;
-  //@ ensures this.columns == columns;
-  //@ ensures this.rows == rows;
-  //@ ensures this.content != null;
-  //@ ensures this.content == content;
+  //@  requires 0 <= columns <= Integer.MAX_VALUE;
+  //@  requires 0 <= rows <= Integer.MAX_VALUE;
+  //@  requires content != null;
+  //@  ensures this.columns == columns;
+  //@  ensures this.rows == rows;
+  //@  ensures this.content != null;
+  //@  ensures this.content == content;
   //@ pure
   public Window {}
 }

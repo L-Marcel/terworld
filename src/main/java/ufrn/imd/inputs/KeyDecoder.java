@@ -5,18 +5,18 @@ public class KeyDecoder {
   private final StringBuilder sequence;
 
   //@ public normal_behavior
-  //@ ensures this.sequence.length() == 0;
+  //@  ensures this.sequence.length() == 0;
   //@ pure
   public KeyDecoder() {
     this.sequence = new StringBuilder();
   }
 
   //@ public normal_behavior
-  //@ requires 0 <= code <= Character.MAX_VALUE;
-  //@ requires 0 <= this.sequence.length() <= Keys.MAX_SEQUENCE_LENGTH;
-  //@ ensures 0 <= this.sequence.length() <= Keys.MAX_SEQUENCE_LENGTH;
-  //@ ensures code == 3 ==> (\result.code() == 3 && this.sequence.length() == 0);
-  //@ assignable this.sequence.chars;
+  //@  requires 0 <= code <= Character.MAX_VALUE;
+  //@  requires 0 <= this.sequence.length() <= Keys.MAX_SEQUENCE_LENGTH;
+  //@  ensures 0 <= this.sequence.length() <= Keys.MAX_SEQUENCE_LENGTH;
+  //@  ensures code == 3 ==> (\result.code() == 3 && this.sequence.length() == 0);
+  //@  assignable this.sequence.chars;
   public Key accept(int code) {
     if (code == 3) {
       this.reset();
@@ -51,8 +51,8 @@ public class KeyDecoder {
   }
 
   //@ private normal_behavior
-  //@ requires this.sequence.length() >= 3;
-  //@ assignable \nothing;
+  //@  requires this.sequence.length() >= 3;
+  //@  assignable \nothing;
   //@ helper
   private Key decode() {
     String[] fields = this.sequence.substring(2, this.sequence.length() - 1).split(";", -1);
@@ -80,8 +80,8 @@ public class KeyDecoder {
   }
 
   //@ private normal_behavior
-  //@ ensures \result >= -1;
-  //@ ensures value.isEmpty() ==> \result == -1;
+  //@  ensures \result >= -1;
+  //@  ensures value.isEmpty() ==> \result == -1;
   //@ pure
   private static int number(String value) {
     if (value.isEmpty())
@@ -103,8 +103,8 @@ public class KeyDecoder {
   }
 
   //@ public normal_behavior
-  //@ ensures this.sequence.length() == 0;
-  //@ assignable this.sequence.chars;
+  //@  ensures this.sequence.length() == 0;
+  //@  assignable this.sequence.chars;
   public void reset() {
     this.sequence.setLength(0);
   }

@@ -36,11 +36,11 @@ public class Keyboard {
   //@ public invariant -1 <= this.lastDirection <= 1;
 
   //@ public normal_behavior
-  //@ requires now <= Long.MAX_VALUE - Keys.MOVEMENT_PULSE_NANOS;
-  //@ ensures (key.code() == 3 && key.event() != KeyEvent.RELEASE) ==> this.exit;
-  //@ assignable this.left, this.right, this.down, this.lastDirection,
-  //@   this.leftExpires, this.rightExpires, this.downExpires,
-  //@   this.jump, this.attack, this.exit;
+  //@  requires now <= Long.MAX_VALUE - Keys.MOVEMENT_PULSE_NANOS;
+  //@  ensures (key.code() == 3 && key.event() != KeyEvent.RELEASE) ==> this.exit;
+  //@  assignable this.left, this.right, this.down, this.lastDirection,
+  //@    this.leftExpires, this.rightExpires, this.downExpires,
+  //@    this.jump, this.attack, this.exit;
   public void accept(Key key, long now) {
     boolean released = key.event() == KeyEvent.RELEASE;
     long expires = key.event() == KeyEvent.TEXT ? now + Keys.MOVEMENT_PULSE_NANOS : Long.MAX_VALUE;
@@ -79,12 +79,12 @@ public class Keyboard {
   }
 
   //@ public normal_behavior
-  //@ ensures -1 <= \result.horizontal() <= 1;
-  //@ ensures \result.jump() == \old(this.jump);
-  //@ ensures \result.attack() == \old(this.attack);
-  //@ ensures !this.jump;
-  //@ ensures !this.attack;
-  //@ assignable this.left, this.right, this.down, this.jump, this.attack;
+  //@  ensures -1 <= \result.horizontal() <= 1;
+  //@  ensures \result.jump() == \old(this.jump);
+  //@  ensures \result.attack() == \old(this.attack);
+  //@  ensures !this.jump;
+  //@  ensures !this.attack;
+  //@  assignable this.left, this.right, this.down, this.jump, this.attack;
   public Controls poll(long now) {
     this.left &= now < this.leftExpires;
     this.right &= now < this.rightExpires;
@@ -108,7 +108,7 @@ public class Keyboard {
   }
 
   //@ public normal_behavior
-  //@ ensures \result == this.exit;
+  //@  ensures \result == this.exit;
   //@ spec_pure
   public boolean isExitRequested() {
     return this.exit;

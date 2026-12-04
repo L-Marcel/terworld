@@ -11,8 +11,8 @@ public class Screen implements AutoCloseable {
   private final Terminal terminal;
 
   //@ public normal_behavior
-  //@ ensures this.terminal == terminal;
-  //@ assignable terminal.objectState, terminal.terminalWriter.outputText;
+  //@  ensures this.terminal == terminal;
+  //@  assignable terminal.objectState, terminal.terminalWriter.outputText;
   public Screen(Terminal terminal) {
     this.terminal = terminal;
     this.terminal.puts(Capability.enter_ca_mode);
@@ -23,9 +23,9 @@ public class Screen implements AutoCloseable {
   }
 
   //@ public normal_behavior
-  //@ requires \forall \bigint i; 0 <= i < window.content().values.length;
-  //@   window.content().values[i] != null && window.content().values[i] instanceof String;
-  //@ assignable this.terminal.objectState, this.terminal.terminalWriter.outputText;
+  //@  requires \forall \bigint i; 0 <= i < window.content().values.length;
+  //@    window.content().values[i] != null && window.content().values[i] instanceof String;
+  //@  assignable this.terminal.objectState, this.terminal.terminalWriter.outputText;
   public void draw(Window window, boolean showHelp) {
     int columns = this.terminal.getColumns();
     int rows = this.terminal.getRows();
@@ -56,8 +56,8 @@ public class Screen implements AutoCloseable {
   }
 
   //@ also
-  //@ public normal_behavior
-  //@ assignable this.terminal.objectState, this.terminal.terminalWriter.outputText;
+  //@  public normal_behavior
+  //@    assignable this.terminal.objectState, this.terminal.terminalWriter.outputText;
   @Override
   public void close() {
     this.terminal.writer().print(Keys.EXIT_EVENT_MODE);

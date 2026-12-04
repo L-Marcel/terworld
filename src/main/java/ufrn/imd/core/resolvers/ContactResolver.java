@@ -13,17 +13,17 @@ public class ContactResolver {
   private final CollisionMap collisions;
 
   //@ public normal_behavior
-  //@ ensures this.collisions == collisions;
+  //@  ensures this.collisions == collisions;
   //@ pure
   public ContactResolver(CollisionMap collisions) {
     this.collisions = collisions;
   }
 
   //@ public normal_behavior
-  //@ ensures \result == (
-  //@   !body.freeIsPending
-  //@   && !(body instanceof Player && ((Player) body).levelCompleted)
-  //@ );
+  //@  ensures \result == (
+  //@    !body.freeIsPending
+  //@    && !(body instanceof Player && ((Player) body).levelCompleted)
+  //@    );
   //@ spec_pure helper
   public boolean canContinue(Body2D body) {
     return !body.isFreePending()
@@ -31,15 +31,15 @@ public class ContactResolver {
   }
 
   //@ public normal_behavior
-  //@ ensures \result == this.canContinue(body);
-  //@ ensures !\old(this.canContinue(body)) ==> !\result;
-  //@ {|
-  //@   requires !(body instanceof Player) || !this.canContinue(body);
-  //@   assignable \nothing;
-  //@   also
-  //@   requires body instanceof Player && this.canContinue(body);
-  //@   assignable body.state;
-  //@ |}
+  //@  requires !(body instanceof Player) || !this.canContinue(body);
+  //@  ensures \result == this.canContinue(body);
+  //@  ensures !\old(this.canContinue(body)) ==> !\result;
+  //@  assignable \nothing;
+  //@ also
+  //@  public normal_behavior
+  //@    requires body instanceof Player && this.canContinue(body);
+  //@    ensures \result == this.canContinue(body);
+  //@    assignable body.state;
   public boolean resolveAt(Body2D body, Vector2 position) {
     if (!this.canContinue(body))
       return false;

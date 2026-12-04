@@ -17,54 +17,54 @@ public record Level(
   List<Node> nodes
 ) {
   //@ public normal_behavior
-  //@ ensures \result <==> (
-  //@   Integer.MIN_VALUE + 6 <= player.position.x <= Integer.MAX_VALUE - 6
-  //@   && Integer.MIN_VALUE + 6 <= player.position.y <= Integer.MAX_VALUE - 6
-  //@   && (\forall \bigint i; 0 <= i < nodes.values.length;
-  //@     nodes.values[i] != null && nodes.values[i] instanceof Node)
-  //@   && (\forall \bigint i; 0 <= i < nodes.values.length;
-  //@     nodes.values[i] instanceof Enemy ==>
-  //@       Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.x <= Integer.MAX_VALUE - 6
-  //@       && Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.y <= Integer.MAX_VALUE - 6)
-  //@ );
+  //@  ensures \result <==> (
+  //@    Integer.MIN_VALUE + 6 <= player.position.x <= Integer.MAX_VALUE - 6
+  //@    && Integer.MIN_VALUE + 6 <= player.position.y <= Integer.MAX_VALUE - 6
+  //@    && (\forall \bigint i; 0 <= i < nodes.values.length;
+  //@      nodes.values[i] != null && nodes.values[i] instanceof Node)
+  //@    && (\forall \bigint i; 0 <= i < nodes.values.length;
+  //@      nodes.values[i] instanceof Enemy ==>
+  //@        Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.x <= Integer.MAX_VALUE - 6
+  //@        && Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.y <= Integer.MAX_VALUE - 6)
+  //@    );
   //@ public model strictly_pure boolean canCopy() {
-  //@   return Integer.MIN_VALUE + 6 <= player.position.x <= Integer.MAX_VALUE - 6
-  //@     && Integer.MIN_VALUE + 6 <= player.position.y <= Integer.MAX_VALUE - 6
-  //@     && (\forall \bigint i; 0 <= i < nodes.values.length;
-  //@       nodes.values[i] != null && nodes.values[i] instanceof Node)
-  //@     && (\forall \bigint i; 0 <= i < nodes.values.length;
-  //@       nodes.values[i] instanceof Enemy ==>
-  //@         Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.x <= Integer.MAX_VALUE - 6
-  //@         && Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.y <= Integer.MAX_VALUE - 6);
+  //@  return Integer.MIN_VALUE + 6 <= player.position.x <= Integer.MAX_VALUE - 6
+  //@    && Integer.MIN_VALUE + 6 <= player.position.y <= Integer.MAX_VALUE - 6
+  //@    && (\forall \bigint i; 0 <= i < nodes.values.length;
+  //@      nodes.values[i] != null && nodes.values[i] instanceof Node)
+  //@    && (\forall \bigint i; 0 <= i < nodes.values.length;
+  //@      nodes.values[i] instanceof Enemy ==>
+  //@        Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.x <= Integer.MAX_VALUE - 6
+  //@        && Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.y <= Integer.MAX_VALUE - 6);
   //@ }
 
   //@ public normal_behavior
-  //@ ensures \result == this.content.width;
+  //@  ensures \result == this.content.width;
   //@ pure
   public int width() {
     return this.content.getWidth();
   }
 
   //@ public normal_behavior
-  //@ ensures \result == this.content.cells.length;
+  //@  ensures \result == this.content.cells.length;
   //@ pure
   public int height() {
     return this.content.getHeight();
   }
 
   //@ public normal_behavior
-  //@ requires canCopy();
-  //@ ensures \result.width() == width();
-  //@ ensures \result.height() == height();
-  //@ ensures \fresh(\result.player);
-  //@ ensures \result.player.position == \old(player.position);
-  //@ ensures \fresh(\result.nodes);
-  //@ ensures \result.nodes.size() == nodes.size();
-  //@ ensures \forall \bigint i; 0 <= i < \result.nodes.values.length;
-  //@   \result.nodes.values[i] != null && \result.nodes.values[i] instanceof Node;
-  //@ ensures \fresh(\result.content);
-  //@ ensures \invariant_for(\result.content);
-  //@ ensures \fresh(\result);
+  //@  requires canCopy();
+  //@  ensures \result.width() == width();
+  //@  ensures \result.height() == height();
+  //@  ensures \fresh(\result.player);
+  //@  ensures \result.player.position == \old(player.position);
+  //@  ensures \fresh(\result.nodes);
+  //@  ensures \result.nodes.size() == nodes.size();
+  //@  ensures \forall \bigint i; 0 <= i < \result.nodes.values.length;
+  //@    \result.nodes.values[i] != null && \result.nodes.values[i] instanceof Node;
+  //@  ensures \fresh(\result.content);
+  //@  ensures \invariant_for(\result.content);
+  //@  ensures \fresh(\result);
   //@ pure
   public Level copy() {
     //@ assert ufrn.imd.core.enums.Direction.RIGHT.step == 1;
@@ -77,13 +77,13 @@ public record Level(
     //@ loop_invariant \fresh(nodes);
     //@ loop_invariant this.nodes.values == \old(this.nodes.values);
     //@ loop_invariant \forall int i; 0 <= i < this.nodes.size();
-    //@   this.nodes.get(i) == \old(this.nodes.get(i));
+    //@  this.nodes.get(i) == \old(this.nodes.get(i));
     //@ loop_invariant \forall int i; 0 <= i < this.nodes.size();
-    //@   this.nodes.get(i) instanceof Enemy ==>
-    //@     Integer.MIN_VALUE + 6 <= ((Enemy) this.nodes.get(i)).position.x <= Integer.MAX_VALUE - 6
-    //@     && Integer.MIN_VALUE + 6 <= ((Enemy) this.nodes.get(i)).position.y <= Integer.MAX_VALUE - 6;
+    //@  this.nodes.get(i) instanceof Enemy ==>
+    //@    Integer.MIN_VALUE + 6 <= ((Enemy) this.nodes.get(i)).position.x <= Integer.MAX_VALUE - 6
+    //@    && Integer.MIN_VALUE + 6 <= ((Enemy) this.nodes.get(i)).position.y <= Integer.MAX_VALUE - 6;
     //@ loop_invariant \forall \bigint i; 0 <= i < nodes.values.length;
-    //@   nodes.values[i] != null && nodes.values[i] instanceof Node;
+    //@  nodes.values[i] != null && nodes.values[i] instanceof Node;
     //@ loop_assignable nodes.values;
     //@ decreases this.nodes.size() - \count;
     for (Node node : this.nodes) {
@@ -114,16 +114,16 @@ public record Level(
   }
 
   //@ public normal_behavior
-  //@ ensures \result.width() == 0;
-  //@ ensures \result.height() == 0;
-  //@ ensures \fresh(\result.player);
-  //@ ensures \result.player.position == Vector2.ZERO;
-  //@ ensures \result.canCopy();
-  //@ ensures \fresh(\result.nodes);
-  //@ ensures \result.nodes.isEmpty();
-  //@ ensures \fresh(\result.content);
-  //@ ensures \invariant_for(\result.content);
-  //@ ensures \fresh(\result);
+  //@  ensures \result.width() == 0;
+  //@  ensures \result.height() == 0;
+  //@  ensures \fresh(\result.player);
+  //@  ensures \result.player.position == Vector2.ZERO;
+  //@  ensures \result.canCopy();
+  //@  ensures \fresh(\result.nodes);
+  //@  ensures \result.nodes.isEmpty();
+  //@  ensures \fresh(\result.content);
+  //@  ensures \invariant_for(\result.content);
+  //@  ensures \fresh(\result);
   //@ pure
   public static Level empty() {
     //@ assert ufrn.imd.core.enums.Direction.RIGHT.step == 1;

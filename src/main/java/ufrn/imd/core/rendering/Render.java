@@ -31,12 +31,12 @@ public class Render {
   //@ public invariant this.map.cells.length == this.level.content.cells.length;
 
   //@ public normal_behavior
-  //@ requires \invariant_for(level.content);
-  //@ ensures this.level == level;
-  //@ ensures this.scene == scene;
-  //@ ensures \fresh(this.camera);
-  //@ ensures \fresh(this.hud);
-  //@ ensures \fresh(this.map);
+  //@  requires \invariant_for(level.content);
+  //@  ensures this.level == level;
+  //@  ensures this.scene == scene;
+  //@  ensures \fresh(this.camera);
+  //@  ensures \fresh(this.hud);
+  //@  ensures \fresh(this.map);
   //@ pure
   public Render(Level level, Scene scene) {
     this.level = level;
@@ -47,8 +47,8 @@ public class Render {
   }
 
   //@ public normal_behavior
-  //@ ensures \fresh(this.map);
-  //@ assignable this.map;
+  //@  ensures \fresh(this.map);
+  //@  assignable this.map;
   public void redraw() {
     this.reset();
     List<Node2D> visible = new ArrayList<>();
@@ -56,7 +56,7 @@ public class Render {
     //@ loop_invariant 0 <= \count;
     //@ loop_invariant \fresh(visible);
     //@ loop_invariant \forall \bigint i; 0 <= i < visible.values.length;
-    //@   visible.values[i] != null && visible.values[i] instanceof Node2D;
+    //@  visible.values[i] != null && visible.values[i] instanceof Node2D;
     //@ loop_assignable visible.values;
     for (Node node : this.scene.getNodes()) {
       if (node instanceof Node2D node2d)
@@ -72,29 +72,29 @@ public class Render {
   }
 
   //@ private normal_behavior
-  //@ requires \invariant_for(this.level.content);
-  //@ ensures \fresh(this.map);
-  //@ ensures \fresh(this.map.cells);
-  //@ ensures \forall int i; 0 <= i < this.map.cells.length;
-  //@   \fresh(this.map.cells[i]);
-  //@ ensures \invariant_for(this.map);
-  //@ ensures this.map.width == this.level.content.width;
-  //@ ensures this.map.cells.length == this.level.content.cells.length;
-  //@ assignable this.map;
+  //@  requires \invariant_for(this.level.content);
+  //@  ensures \fresh(this.map);
+  //@  ensures \fresh(this.map.cells);
+  //@  ensures \forall int i; 0 <= i < this.map.cells.length;
+  //@    \fresh(this.map.cells[i]);
+  //@  ensures \invariant_for(this.map);
+  //@  ensures this.map.width == this.level.content.width;
+  //@  ensures this.map.cells.length == this.level.content.cells.length;
+  //@  assignable this.map;
   //@ helper
   private void reset() {
     this.map = this.level.content().copy();
   }
 
   //@ public normal_behavior
-  //@ requires 0 <= this.level.player.position.x() <= Integer.MAX_VALUE;
-  //@ requires 0 <= this.level.player.position.y() <= Integer.MAX_VALUE;
-  //@ ensures (columns <= 0 || rows <= 0) ==> (
-  //@   \result.columns() == 0 && \result.rows() == 0 && \result.content().size() == 0
-  //@ );
-  //@ ensures (columns > 0 && rows > 0) ==> (
-  //@   \result.columns() == columns && \result.rows() == rows
-  //@ );
+  //@  requires 0 <= this.level.player.position.x() <= Integer.MAX_VALUE;
+  //@  requires 0 <= this.level.player.position.y() <= Integer.MAX_VALUE;
+  //@  ensures (columns <= 0 || rows <= 0) ==> (
+  //@    \result.columns() == 0 && \result.rows() == 0 && \result.content().size() == 0
+  //@    );
+  //@  ensures (columns > 0 && rows > 0) ==> (
+  //@    \result.columns() == columns && \result.rows() == rows
+  //@    );
   //@ pure
   public Window getWindow(int columns, int rows, boolean won) {
     if (columns <= 0 || rows <= 0)

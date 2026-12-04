@@ -11,23 +11,23 @@ public enum Direction {
   //@ public invariant step == -1 || step == 1;
 
   //@ normal_behavior
-  //@ requires step == -1 || step == 1;
-  //@ ensures this.step == step;
+  //@  requires step == -1 || step == 1;
+  //@  ensures this.step == step;
   //@ pure
   Direction(int step) {
     this.step = step;
   }
 
   //@ public normal_behavior
-  //@ ensures \result == this.step;
+  //@  ensures \result == this.step;
   //@ spec_pure helper
   public int step() {
     return this.step;
   }
 
   //@ public normal_behavior
-  //@ ensures (this == LEFT) ==> (\result == RIGHT);
-  //@ ensures (this == RIGHT) ==> (\result == LEFT);
+  //@  ensures (this == LEFT) ==> (\result == RIGHT);
+  //@  ensures (this == RIGHT) ==> (\result == LEFT);
   //@ spec_pure
   public Direction opposite() {
     return this == LEFT ? RIGHT : LEFT;

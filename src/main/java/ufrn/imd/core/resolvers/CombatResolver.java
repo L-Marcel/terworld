@@ -19,21 +19,21 @@ public class CombatResolver {
   private final CollisionMap collisions;
 
   //@ public normal_behavior
-  //@ ensures this.collisions == collisions;
+  //@  ensures this.collisions == collisions;
   //@ pure
   public CombatResolver(CollisionMap collisions) {
     this.collisions = collisions;
   }
 
   //@ public normal_behavior
-  //@ assignable \everything;
+  //@  assignable \everything;
   public void resolve(Scene scene) {
     List<Sword> swords = new ArrayList<>();
 
     //@ loop_invariant 0 <= \count;
     //@ loop_invariant \fresh(swords);
     //@ loop_invariant \forall \bigint i; 0 <= i < swords.values.length;
-    //@   swords.values[i] != null ==> swords.values[i] instanceof Sword;
+    //@  swords.values[i] != null ==> swords.values[i] instanceof Sword;
     //@ loop_assignable swords.values;
     for (Node node : scene.getNodes()) {
       if (node instanceof Sword sword)
@@ -62,10 +62,10 @@ public class CombatResolver {
   }
 
   //@ private normal_behavior
-  //@ ensures \invariant_for(this.collisions);
-  //@ ensures \invariant_for(this.collisions.content);
-  //@ ensures Vector2.ZERO.x() == 0 && Vector2.ZERO.y() == 0;
-  //@ assignable \everything;
+  //@  ensures \invariant_for(this.collisions);
+  //@  ensures \invariant_for(this.collisions.content);
+  //@  ensures Vector2.ZERO.x() == 0 && Vector2.ZERO.y() == 0;
+  //@  assignable \everything;
   private void resolve(Sword sword) {
     if (sword.isFreePending() || sword.getOwner().isFreePending())
       return;
