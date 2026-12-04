@@ -10,19 +10,21 @@ public class Clock {
   //@ spec_public
   private long nextTick;
 
-  //@ public invariant this.intervalNanos >= 1;
+  //@ public invariant 1 <= this.intervalNanos <= 1_000_000_000L;
 
   //@ public normal_behavior
   //@  requires !Double.isNaN(ticksPerSecond);
-  //@  ensures this.intervalNanos >= 1;
+  //@  ensures 1 <= this.intervalNanos <= 1_000_000_000L;
   //@  assignable System.nanoTime;
-  //@ code_java_math
   public Clock(double ticksPerSecond) {
-    this.intervalNanos = Math.max(
-      1,
-      Math.round(
-        1_000_000_000.0 /
-          Math.max(1, ticksPerSecond)
+    this.intervalNanos = Math.min(
+      1_000_000_000L,
+      Math.max(
+        1L,
+        Math.round(
+          1_000_000_000.0 /
+            Math.max(1, ticksPerSecond)
+        )
       )
     );
 
@@ -32,16 +34,20 @@ public class Clock {
   //@ public normal_behavior
   //@  ensures !\result ==> this.nextTick == \old(this.nextTick);
   //@  assignable this.nextTick, System.nanoTime;
-  //@ code_java_math
   public boolean isTick() {
     long now = System.nanoTime();
     if (now < this.nextTick)
       return false;
 
-    if (now - this.nextTick > this.intervalNanos * Ticks.MAX_CATCH_UP_STEPS)
+    long maxCatchUp = this.intervalNanos * Ticks.MAX_CATCH_UP_STEPS;
+    if (this.nextTick < Long.MAX_VALUE - maxCatchUp && now > this.nextTick + maxCatchUp)
       this.nextTick = now;
 
-    this.nextTick += this.intervalNanos;
+    if (this.nextTick <= Long.MAX_VALUE - this.intervalNanos)
+      this.nextTick += this.intervalNanos;
+    else
+      this.nextTick = Long.MAX_VALUE;
+
     return true;
   }
 
