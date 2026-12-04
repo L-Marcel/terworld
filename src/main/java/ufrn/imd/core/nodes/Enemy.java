@@ -82,7 +82,6 @@ public class Enemy extends Fighter {
 
   //@ private normal_behavior
   //@  requires Integer.MIN_VALUE + 2 <= this.position.x() <= Integer.MAX_VALUE - 2;
-  //@  requires Integer.MIN_VALUE <= this.position.y() <= Integer.MAX_VALUE;
   //@  ensures \result ==> !this.canAttack();
   //@  ensures !\result ==> this.facing == \old(this.facing);
   //@  assignable this.facing, this.attackState;

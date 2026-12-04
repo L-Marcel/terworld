@@ -87,8 +87,8 @@ public class Render {
   }
 
   //@ public normal_behavior
-  //@  requires 0 <= this.level.player.position.x() <= Integer.MAX_VALUE;
-  //@  requires 0 <= this.level.player.position.y() <= Integer.MAX_VALUE;
+  //@  requires this.level.player.position.x() >= 0;
+  //@  requires this.level.player.position.y() >= 0;
   //@  ensures (columns <= 0 || rows <= 0) ==> (
   //@    \result.columns() == 0 && \result.rows() == 0 && \result.content().size() == 0
   //@    );

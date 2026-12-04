@@ -36,7 +36,6 @@ public record Vector2(
   }
 
   //@ public normal_behavior
-  //@  requires Integer.MIN_VALUE <= x <= Integer.MAX_VALUE;
   //@  ensures \result.x == x;
   //@  ensures \result.y == this.y;
   //@ pure
@@ -45,7 +44,6 @@ public record Vector2(
   }
 
   //@ public normal_behavior
-  //@  requires Integer.MIN_VALUE <= y <= Integer.MAX_VALUE;
   //@  ensures \result.x == this.x;
   //@  ensures \result.y == y;
   //@ pure
@@ -54,8 +52,6 @@ public record Vector2(
   }
 
   //@ public normal_behavior
-  //@  requires Integer.MIN_VALUE <= x <= Integer.MAX_VALUE;
-  //@  requires Integer.MIN_VALUE <= y <= Integer.MAX_VALUE;
   //@  ensures \result.x == x;
   //@  ensures \result.y == y;
   //@ pure

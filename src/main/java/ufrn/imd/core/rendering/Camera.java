@@ -8,12 +8,12 @@ import ufrn.imd.core.physics.Vector2;
 
 public class Camera {
   //@ public normal_behavior
-  //@  requires 0 <= columns <= Integer.MAX_VALUE;
-  //@  requires 0 <= rows <= Integer.MAX_VALUE;
-  //@  requires 0 <= target.x() <= Integer.MAX_VALUE;
-  //@  requires 0 <= target.y() <= Integer.MAX_VALUE;
-  //@  requires 0 <= map.width <= Integer.MAX_VALUE;
-  //@  requires 0 <= map.cells.length <= Integer.MAX_VALUE;
+  //@  requires columns >= 0;
+  //@  requires rows >= 0;
+  //@  requires target.x() >= 0;
+  //@  requires target.y() >= 0;
+  //@  requires map.width >= 0;
+  //@  requires map.cells.length >= 0;
   //@  requires (columns > 0) ==> (Integer.MIN_VALUE + columns <= target.x());
   //@  requires (rows > 0) ==> (Integer.MIN_VALUE + rows <= target.y());
   //@  ensures (columns == 0 || rows == 0) ==> (\result.size() == 0);
@@ -82,7 +82,7 @@ public class Camera {
   }
 
   //@ private normal_behavior
-  //@  requires 0 <= width <= Integer.MAX_VALUE;
+  //@  requires width >= 0;
   //@  ensures \result.chars.length == width;
   //@  ensures \forall int i; 0 <= i < width; \result.chars[i] == ' ';
   //@  ensures \fresh(\result);

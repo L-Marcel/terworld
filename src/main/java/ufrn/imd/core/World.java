@@ -84,8 +84,8 @@ public class World {
   }
 
   //@ public normal_behavior
-  //@  requires 0 <= this.render.level.player().position.x() <= Integer.MAX_VALUE;
-  //@  requires 0 <= this.render.level.player().position.y() <= Integer.MAX_VALUE;
+  //@  requires this.render.level.player().position.x() >= 0;
+  //@  requires this.render.level.player().position.y() >= 0;
   //@  ensures (columns <= 0 || rows <= 0) ==> (
   //@    \result.columns() == 0 && \result.rows() == 0 && \result.content().size() == 0
   //@    );
