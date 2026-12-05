@@ -26,6 +26,7 @@ methods=(
   'ufrn.imd.core.World[.].*'
   'ufrn.imd.core.Game.Game'
   'ufrn.imd.core.Game.nextLevel'
+  'ufrn.imd.core.Game.processTransition'
   'ufrn.imd.core.Game.restartLevel'
   'ufrn.imd.core.Game.getWindow'
   'ufrn.imd.core.Game.isWon'

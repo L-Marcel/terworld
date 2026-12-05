@@ -68,20 +68,44 @@ public class Game {
     if (this.won)
       return;
 
-    if (this.world.isDead() || this.world.isCompleted()) {
-      this.transitionSeconds += Ticks.STEP_SECONDS;
-      double delay = this.world.isDead() ? Levels.DEFEAT_DELAY_SECONDS : Levels.COMPLETION_DELAY_SECONDS;
-      if (this.transitionSeconds + Ticks.TIME_EPSILON >= delay) {
-        if (this.world.isDead())
-          this.restartLevel();
-        else
-          this.nextLevel();
-      }
-    } else {
+    if (this.world.isDead() || this.world.isCompleted())
+      this.processTransition();
+    else
       this.world.process(controls);
-    }
 
     this.world.redraw();
+  }
+
+  //@ private normal_behavior
+  //@  requires this.world.isDead();
+  //@  ensures this.transitionSeconds == 0.0 ==> \fresh(this.world);
+  //@  ensures this.transitionSeconds > 0.0 ==> this.world == \old(this.world);
+  //@  assignable this.world, this.transitionSeconds;
+  //@ also
+  //@  private normal_behavior
+  //@    requires !this.world.isDead();
+  //@    requires this.levels.isEmpty();
+  //@    ensures this.world == \old(this.world);
+  //@    ensures this.transitionSeconds >= \old(this.transitionSeconds);
+  //@    assignable this.won, this.transitionSeconds;
+  //@ also
+  //@  private normal_behavior
+  //@    requires !this.world.isDead();
+  //@    requires !this.levels.isEmpty();
+  //@    ensures this.transitionSeconds == 0.0 ==> \fresh(this.world);
+  //@    ensures this.transitionSeconds == 0.0 ==> this.levels.size() == \old(this.levels.size()) - 1;
+  //@    ensures this.transitionSeconds > 0.0 ==> this.world == \old(this.world);
+  //@    ensures this.transitionSeconds > 0.0 ==> this.levels.values == \old(this.levels.values);
+  //@    assignable this.levels.values, this.initialLevel, this.world, this.transitionSeconds;
+  private void processTransition() {
+    this.transitionSeconds += Ticks.STEP_SECONDS;
+    double delay = this.world.isDead() ? Levels.DEFEAT_DELAY_SECONDS : Levels.COMPLETION_DELAY_SECONDS;
+    if (this.transitionSeconds + Ticks.TIME_EPSILON >= delay) {
+      if (this.world.isDead())
+        this.restartLevel();
+      else
+        this.nextLevel();
+    }
   }
 
   //@ private normal_behavior
