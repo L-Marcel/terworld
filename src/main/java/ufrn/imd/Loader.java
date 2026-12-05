@@ -59,50 +59,51 @@ public class Loader {
   }
 
   private Level loadLevel(Path file) throws IOException {
-    List<String> lines = Files.readAllLines(file);
+    return this.parseLevel(Files.readAllLines(file));
+  }
+
+  //@ public normal_behavior
+  //@  requires 0 <= lines.values.length <= Integer.MAX_VALUE - 6;
+  //@  requires \forall \bigint i; 0 <= i < lines.values.length;
+  //@    lines.values[i] != null && lines.values[i] instanceof String
+  //@    && ((String) lines.values[i]).length() <= Integer.MAX_VALUE - 6;
+  //@  ensures \fresh(\result);
+  //@  ensures \fresh(\result.content);
+  //@  ensures \fresh(\result.player);
+  //@  ensures \fresh(\result.nodes);
+  //@  ensures \result.height() == lines.size();
+  //@  ensures \result.canCopy();
+  //@ pure
+  public Level parseLevel(List<String> lines) {
+    //@ assert ufrn.imd.core.enums.Direction.RIGHT.step == 1;
     List<Node> nodes = new ArrayList<>();
     Player player = new Player(Vector2.ZERO);
 
-    int width = lines.stream().mapToInt(String::length).max().orElse(0);
+    int width = maxWidth(lines);
     int height = lines.size();
 
     Grid content = new Grid(width, height);
 
-    for (int row = 0; row < height; row++) {
-      String line = lines.get(row);
-      char[] characters = line.toCharArray();
+    //@ loop_invariant 0 <= row <= height;
+    //@ loop_invariant \fresh(nodes);
+    //@ loop_invariant \typeof(nodes) == \type(ArrayList<Node>);
+    //@ loop_invariant \fresh(player);
+    //@ loop_invariant \invariant_for(content);
+    //@ loop_invariant Integer.MIN_VALUE + 6 <= player.position.x <= Integer.MAX_VALUE - 6;
+    //@ loop_invariant Integer.MIN_VALUE + 6 <= player.position.y <= Integer.MAX_VALUE - 6;
+    //@ loop_invariant \forall \bigint i; 0 <= i < nodes.values.length;
+    //@  nodes.values[i] != null && nodes.values[i] instanceof Node;
+    //@ loop_invariant \forall \bigint i; 0 <= i < nodes.values.length;
+    //@  nodes.values[i] instanceof Enemy ==> (
+    //@    Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.x <= Integer.MAX_VALUE - 6
+    //@    && Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.y <= Integer.MAX_VALUE - 6
+    //@  );
+    //@ loop_assignable row, player, nodes.values, content.cells[*][*];
+    //@ decreases height - row;
+    for (int row = 0; row < height; row++)
+      player = this.parseRow(row, lines.get(row), content, nodes, player);
 
-      for (int column = 0; column < characters.length; column++) {
-        char character = characters[column];
-        Vector2 position = new Vector2(column, row);
-
-        switch (character) {
-          case 'O':
-            player = new Player(position);
-            nodes.add(player);
-            break;
-          case 'E':
-            Enemy enemy = new Enemy(position);
-            nodes.add(enemy);
-            break;
-          case '!':
-            Spike spike = new Spike(position);
-            nodes.add(spike);
-            break;
-          case '?':
-            EndOfLevel endOfLevel = new EndOfLevel(position);
-            nodes.add(endOfLevel);
-            break;
-          default:
-            content.put(position, character);
-            break;
-        }
-      }
-    }
-
-    nodes.addAll(
-      this.loadBlocks(content)
-    );
+    this.addBlocks(content, nodes);
 
     return new Level(
       content,
@@ -111,8 +112,132 @@ public class Loader {
     );
   }
 
+  //@ private normal_behavior
+  //@  requires \typeof(nodes) == \type(ArrayList<Node>);
+  //@  requires \forall \bigint i; 0 <= i < nodes.values.length;
+  //@    nodes.values[i] != null && nodes.values[i] instanceof Node;
+  //@  requires \forall \bigint i; 0 <= i < nodes.values.length;
+  //@    nodes.values[i] instanceof Enemy ==> (
+  //@      Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.x <= Integer.MAX_VALUE - 6
+  //@      && Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.y <= Integer.MAX_VALUE - 6
+  //@    );
+  //@  ensures \forall \bigint i; 0 <= i < nodes.values.length;
+  //@    nodes.values[i] != null && nodes.values[i] instanceof Node;
+  //@  ensures \forall \bigint i; 0 <= i < nodes.values.length;
+  //@    nodes.values[i] instanceof Enemy ==> (
+  //@      Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.x <= Integer.MAX_VALUE - 6
+  //@      && Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.y <= Integer.MAX_VALUE - 6
+  //@    );
+  //@  assignable nodes.values;
+  private void addBlocks(Grid content, List<Node> nodes) {
+    List<Block> blocks = this.loadBlocks(content);
+    //@ loop_invariant 0 <= \count <= blocks.values.length;
+    //@ loop_invariant (Object) nodes != blocks;
+    //@ loop_invariant \typeof(nodes) == \type(ArrayList<Node>);
+    //@ loop_invariant \forall \bigint i; 0 <= i < nodes.values.length;
+    //@  nodes.values[i] != null && nodes.values[i] instanceof Node;
+    //@ loop_invariant \forall \bigint i; 0 <= i < nodes.values.length;
+    //@  nodes.values[i] instanceof Enemy ==> (
+    //@    Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.x <= Integer.MAX_VALUE - 6
+    //@    && Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.y <= Integer.MAX_VALUE - 6
+    //@  );
+    //@ loop_assignable nodes.values;
+    //@ decreases blocks.values.length - \count;
+    for (Block block : blocks) {
+      //@ assert block != null && block instanceof Block;
+      nodes.add(block);
+    }
+  }
+
+  //@ private normal_behavior
+  //@  requires 0 <= row < content.cells.length;
+  //@  requires line.length() <= content.width;
+  //@  requires \typeof(nodes) == \type(ArrayList<Node>);
+  //@  requires Integer.MIN_VALUE + 6 <= player.position.x <= Integer.MAX_VALUE - 6;
+  //@  requires Integer.MIN_VALUE + 6 <= player.position.y <= Integer.MAX_VALUE - 6;
+  //@  requires \forall \bigint i; 0 <= i < nodes.values.length;
+  //@    nodes.values[i] != null && nodes.values[i] instanceof Node;
+  //@  requires \forall \bigint i; 0 <= i < nodes.values.length;
+  //@    nodes.values[i] instanceof Enemy ==> (
+  //@      Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.x <= Integer.MAX_VALUE - 6
+  //@      && Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.y <= Integer.MAX_VALUE - 6
+  //@    );
+  //@  ensures \result == player || \fresh(\result);
+  //@  ensures Integer.MIN_VALUE + 6 <= \result.position.x <= Integer.MAX_VALUE - 6;
+  //@  ensures Integer.MIN_VALUE + 6 <= \result.position.y <= Integer.MAX_VALUE - 6;
+  //@  ensures \forall \bigint i; 0 <= i < nodes.values.length;
+  //@    nodes.values[i] != null && nodes.values[i] instanceof Node;
+  //@  ensures \forall \bigint i; 0 <= i < nodes.values.length;
+  //@    nodes.values[i] instanceof Enemy ==> (
+  //@      Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.x <= Integer.MAX_VALUE - 6
+  //@      && Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.y <= Integer.MAX_VALUE - 6
+  //@    );
+  //@  assignable nodes.values, content.cells[row][*];
+  private Player parseRow(int row, String line, Grid content, List<Node> nodes, Player player) {
+    //@ assert ufrn.imd.core.enums.Direction.RIGHT.step == 1;
+    Player current = player;
+
+    //@ loop_invariant 0 <= column <= line.length();
+    //@ loop_invariant current == player || \fresh(current);
+    //@ loop_invariant Integer.MIN_VALUE + 6 <= current.position.x <= Integer.MAX_VALUE - 6;
+    //@ loop_invariant Integer.MIN_VALUE + 6 <= current.position.y <= Integer.MAX_VALUE - 6;
+    //@ loop_invariant \forall \bigint i; 0 <= i < nodes.values.length;
+    //@  nodes.values[i] != null && nodes.values[i] instanceof Node;
+    //@ loop_invariant \forall \bigint i; 0 <= i < nodes.values.length;
+    //@  nodes.values[i] instanceof Enemy ==> (
+    //@    Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.x <= Integer.MAX_VALUE - 6
+    //@    && Integer.MIN_VALUE + 6 <= ((Enemy) nodes.values[i]).position.y <= Integer.MAX_VALUE - 6
+    //@  );
+    //@ loop_assignable column, current, nodes.values, content.cells[row][*];
+    //@ decreases line.length() - column;
+    for (int column = 0; column < line.length(); column++) {
+      char character = line.charAt(column);
+      Vector2 position = new Vector2(column, row);
+
+      if (character == 'O') {
+        current = new Player(position);
+        nodes.add(current);
+      } else if (character == 'E') {
+        nodes.add(new Enemy(position));
+      } else if (character == '!') {
+        nodes.add(new Spike(position));
+      } else if (character == '?') {
+        nodes.add(new EndOfLevel(position));
+      } else {
+        content.put(position, character);
+      }
+    }
+
+    return current;
+  }
+
+  //@ private normal_behavior
+  //@  requires 0 <= lines.values.length <= Integer.MAX_VALUE - 6;
+  //@  requires \forall \bigint i; 0 <= i < lines.values.length;
+  //@    lines.values[i] != null && lines.values[i] instanceof String
+  //@    && ((String) lines.values[i]).length() <= Integer.MAX_VALUE - 6;
+  //@  ensures 0 <= \result <= Integer.MAX_VALUE - 6;
+  //@  ensures \forall \bigint i; 0 <= i < lines.values.length;
+  //@    ((String) lines.values[i]).length() <= \result;
+  //@ pure
+  private static int maxWidth(List<String> lines) {
+    int width = 0;
+
+    //@ loop_invariant 0 <= i <= lines.size();
+    //@ loop_invariant 0 <= width <= Integer.MAX_VALUE - 6;
+    //@ loop_invariant \forall int j; 0 <= j < i;
+    //@  ((String) lines.values[j]).length() <= width;
+    //@ loop_assignable i, width;
+    //@ decreases lines.size() - i;
+    for (int i = 0; i < lines.size(); i++)
+      width = Math.max(width, lines.get(i).length());
+
+    return width;
+  }
+
   //@ public normal_behavior
   //@  ensures \fresh(\result);
+  //@  ensures \result.values.length >= 0;
   //@  ensures \forall \bigint i; 0 <= i < \result.values.length;
   //@    \result.values[i] != null && \result.values[i] instanceof Block;
   //@ pure

@@ -4,6 +4,8 @@ public class KeyDecoder {
   //@ spec_public
   private final StringBuilder sequence;
 
+  //@ public initially this.sequence.length() == 0;
+
   //@ public normal_behavior
   //@  ensures this.sequence.length() == 0;
   //@ pure
@@ -52,16 +54,36 @@ public class KeyDecoder {
 
   //@ private normal_behavior
   //@  requires this.sequence.length() >= 3;
-  //@  assignable \nothing;
-  //@ helper
+  //@  ensures \result.code() >= -1;
+  //@ pure helper
   private Key decode() {
-    String[] fields = this.sequence.substring(2, this.sequence.length() - 1).split(";", -1);
+    String body = this.sequence.toString().substring(2, this.sequence.length() - 1);
+    int fieldSeparator = findChar(body, ';', 0);
 
-    int code = number(fields[0].split(":", -1)[0]);
-    String[] modifiers = fields.length > 1 ? fields[1].split(":", -1) : new String[] { "1" };
+    String codeField = fieldSeparator >= 0 ? body.substring(0, fieldSeparator) : body;
+    int codeSeparator = findChar(codeField, ':', 0);
+    int code = number(codeSeparator >= 0 ? codeField.substring(0, codeSeparator) : codeField);
 
-    int modifier = number(modifiers[0]);
-    int event = modifiers.length > 1 ? number(modifiers[1]) : 1;
+    int modifier = 1;
+    int event = 1;
+    if (fieldSeparator >= 0) {
+      int nextFieldSeparator = findChar(body, ';', fieldSeparator + 1);
+      String modifierField = nextFieldSeparator >= 0
+        ? body.substring(fieldSeparator + 1, nextFieldSeparator)
+        : body.substring(fieldSeparator + 1);
+
+      int modifierSeparator = findChar(modifierField, ':', 0);
+      if (modifierSeparator >= 0) {
+        modifier = number(modifierField.substring(0, modifierSeparator));
+        int nextModifierSeparator = findChar(modifierField, ':', modifierSeparator + 1);
+        String eventField = nextModifierSeparator >= 0
+          ? modifierField.substring(modifierSeparator + 1, nextModifierSeparator)
+          : modifierField.substring(modifierSeparator + 1);
+        event = number(eventField);
+      } else {
+        modifier = number(modifierField);
+      }
+    }
 
     if (modifier < 1)
       return Key.none();
@@ -77,6 +99,22 @@ public class KeyDecoder {
     };
 
     return code < 0 || event < 1 || event > 3 ? Key.none() : new Key(code, type);
+  }
+
+  //@ private normal_behavior
+  //@  requires 0 <= start <= value.length();
+  //@  ensures \result == -1 || start <= \result < value.length();
+  //@ pure
+  private static int findChar(String value, char target, int start) {
+    //@ loop_invariant start <= i <= value.length();
+    //@ loop_assignable i;
+    //@ decreases value.length() - i;
+    for (int i = start; i < value.length(); i++) {
+      if (value.charAt(i) == target)
+        return i;
+    }
+
+    return -1;
   }
 
   //@ private normal_behavior
