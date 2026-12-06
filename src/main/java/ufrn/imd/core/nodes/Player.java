@@ -64,7 +64,8 @@ public class Player extends Fighter {
   //@    assignable \nothing;
   //@ also
   //@  public normal_behavior
-  //@    requires !this.hasCompletedLevel() && (freeIsPending || health.hp <= 0 || health.hp > 1 || health.hasProtection);
+  //@    requires !this.hasCompletedLevel();
+  //@    requires (freeIsPending || health.hp <= 0 || health.hp > 1 || health.hasProtection);
   //@    ensures this.levelCompleted == \old(this.levelCompleted);
   //@    assignable this.state;
   @Override
