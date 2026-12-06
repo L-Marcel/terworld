@@ -28,7 +28,7 @@ Use `a`/`d` para andar, `k` para pular, `j` para atacar, `s` para descer e `Ctrl
 * Lembrar de especificar construtores com `//@ pure`
 * Lembrar de especificaar `//@ public normal_behavior`
 
-## Frustrações
+## Observações
 
 ### Por que `--smt-strings=false`?
 
@@ -40,25 +40,4 @@ Felizmente, isso não causa perda de segurança nas especificações formais do 
 
 No arquivo original de especificação de `List` na versão do `OpenJML` que pegamos existia literalmente `TO DO` de `FIXME` nas especificações de métodos como `remove`.
 
-```java
-/*-RAC@
-@ also public normal_behavior
-@   requires values.contains(o);
-@   assignable values;
-@   ensures !\result ==> values.length == \old(values.length);
-@   ensures \result ==> values.length == \old(values.length-1);
-@*/
-/* FIXME @ ensures (\exists \bigint j; 0<=j && j<\old(size()) && Collection.nullequals(o,get(content,j));
-        (\forall \bigint k; 0<=k && k<j; get(content,k) == \old(get(content,k)))
-    &&  (\forall \bigint k; j<k && k<content.theSize; get(content,k-1)==\old(get(content,k+1)))); */
-/*-RAC@ also public exceptional_behavior
-@   requires !values.contains(o);
-@   assignable \nothing;
-@   signals_only NoSuchElementException;
-@*/
-// FIXME - watch out for optional exceptions
-/*+RAC@ also public behavior requires true; */
-boolean remove(Object o);
-```
-
-Por conta disso, importamos logo todas para dentro do projeto para podermos fazer as correções necessárias e conseguirmos rodar a validação com sucesso.
+Por conta disso, importamos algumas para dentro do projeto para poder fazer as correções necessárias e conseguir rodar a validação com sucesso.
