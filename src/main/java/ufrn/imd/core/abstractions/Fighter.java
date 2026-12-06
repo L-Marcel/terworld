@@ -8,6 +8,7 @@ import ufrn.imd.core.physics.Vector2;
 
 public abstract class Fighter extends Body2D {
   //@ public model \datagroup attackState; //@ in processState;
+  //@ public model boolean immune; //@ in state;
 
   //@ spec_public
   private Direction facing; //@ in processState;
@@ -145,21 +146,29 @@ public abstract class Fighter extends Body2D {
   //@  assignable \nothing;
   //@ also
   //@  public normal_behavior
+  //@    requires !immune;
   //@    requires !freeIsPending;
   //@    requires health.hp > 1;
   //@    requires !health.hasProtection;
-  //@    old boolean completed = this instanceof ufrn.imd.core.nodes.Player player && player.levelCompleted;
-  //@    ensures !completed ==> health.hp == \old(health.hp) - 1 && health.hasProtection;
-  //@    ensures completed ==> health.hp == \old(health.hp) || health.hp == \old(health.hp) - 1;
+  //@    ensures health.hp == \old(health.hp) - 1;
+  //@    ensures health.hasProtection;
   //@    ensures !freeIsPending;
+  //@    ensures immune == \old(immune);
   //@    assignable this.state;
   //@ also
   //@  public normal_behavior
+  //@    requires !immune;
   //@    requires !freeIsPending;
   //@    requires health.hp == 1;
   //@    requires !health.hasProtection;
-  //@    old boolean completed = this instanceof ufrn.imd.core.nodes.Player player && player.levelCompleted;
-  //@    ensures !completed ==> freeIsPending;
+  //@    ensures health.hp == 0;
+  //@    ensures freeIsPending;
+  //@    ensures immune == \old(immune);
+  //@    assignable this.state;
+  //@ also
+  //@  public normal_behavior
+  //@    requires immune;
+  //@    ensures immune == \old(immune);
   //@    assignable this.state;
   public void takeDamage() {
     if (this.isFreePending() || !this.health.takeDamage())

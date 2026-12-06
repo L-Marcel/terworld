@@ -13,7 +13,8 @@ import ufrn.imd.core.physics.Vector2;
 
 public class Player extends Fighter {
   //@ spec_public
-  private boolean levelCompleted = false; //@ in state;
+  private boolean levelCompleted = false; //@ in immune;
+  //@ private represents immune = this.levelCompleted;
 
   //@ public model \datagroup jumpState; //@ in processState;
 
@@ -51,7 +52,7 @@ public class Player extends Fighter {
   //@ public normal_behavior
   //@  ensures !this.isDead() ==> this.levelCompleted == true;
   //@  ensures this.isDead() ==> this.levelCompleted == \old(this.levelCompleted);
-  //@  assignable this.levelCompleted;
+  //@  assignable this.levelCompleted, this.immune;
   public void completeLevel() {
     if (!this.isDead())
       this.levelCompleted = true;
@@ -59,13 +60,15 @@ public class Player extends Fighter {
 
   //@ also
   //@  public normal_behavior
-  //@    requires this.hasCompletedLevel();
+  //@    requires this.levelCompleted;
+  //@    ensures health.hp == \old(health.hp);
+  //@    ensures health.hasProtection == \old(health.hasProtection);
+  //@    ensures freeIsPending == \old(freeIsPending);
   //@    ensures this.levelCompleted == \old(this.levelCompleted);
   //@    assignable \nothing;
   //@ also
   //@  public normal_behavior
-  //@    requires !this.hasCompletedLevel();
-  //@    requires (freeIsPending || health.hp <= 0 || health.hp > 1 || health.hasProtection);
+  //@    requires !this.levelCompleted;
   //@    ensures this.levelCompleted == \old(this.levelCompleted);
   //@    assignable this.state;
   @Override

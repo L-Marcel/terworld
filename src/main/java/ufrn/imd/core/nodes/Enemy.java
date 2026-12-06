@@ -14,6 +14,8 @@ import ufrn.imd.core.physics.Physics;
 import ufrn.imd.core.physics.Vector2;
 
 public class Enemy extends Fighter {
+  //@ private represents immune = false;
+
   //@ public normal_behavior
   //@  requires Integer.MIN_VALUE + 6 <= position.x() <= Integer.MAX_VALUE - 6;
   //@  requires Integer.MIN_VALUE + 6 <= position.y() <= Integer.MAX_VALUE - 6;
