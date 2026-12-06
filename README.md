@@ -36,7 +36,7 @@ Essa `flag` desativa um resolvedor nativo de Strings, que permite ao `OpenJML` e
 
 Felizmente, isso não causa perda de segurança nas especificações formais do `OpenJML`, apenas nos força, ocasionalmente, a reescrever algumas verificações de strings de forma mais manual.
 
-### Precisamos definir algumas especificações 'nativas'
+### Precisamos definir algumas especificações `nativas`
 
 No arquivo original de especificação de `List` na versão do `OpenJML` que pegamos existia literalmente `TO DO` de `FIXME` nas especificações de métodos como `remove`.
 
